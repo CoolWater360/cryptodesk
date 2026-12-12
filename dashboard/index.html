@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crypto desk</title>
+<meta name="claude:search" content="An hourly scanner dashboard for newly launched Solana and Base tokens. It lists the tokens that passed safety filters with a score, the ones rejected and why, and a scorecard of how passed and failed tokens performed after one hour, one day and one week. Black, white and concrete grey with one yellow highlight, like a trading desk sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mute:light-dark(#66665f,#a3a29b);--con:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#111,#eceae4);--y:#ffe600;--up:light-dark(#111,#eceae4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:0;padding:10px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(30px,5vw,50px);max-width:20ch}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.ctl{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.ctl .g{display:flex}
+.ctl .g button+button{border-left:0}
+</style>
+<header><div class="w">
+  <h1 id="title">Loading the latest scan</h1>
+  <div class="meta mute" id="meta"><span>Solana and Base, new pools under 72 hours old</span></div>
+  <div class="ctl">
+    <div class="g" role="group" aria-label="Chain">
+      <button data-chain="all" aria-pressed="true">All chains</button><button data-chain="solana" aria-pressed="false">Solana</button><button data-chain="base" aria-pressed="false">Base</button>
+    </div>
+    <div class="g" role="group" aria-label="Window">
+      <button data-win="24" aria-pressed="true">24 hours</button><button data-win="168" aria-pressed="false">7 days</button>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(24px,3.4vw,34px)}
+.sec .lede{margin:8px 0 20px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.top{background:var(--y);color:#111}
+.card.top .mute{color:#4a4a3f}
+.card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3{font-size:28px;overflow-wrap:anywhere}
+.sc{font-size:40px;font-weight:700;line-height:1}
+.sc small{font-size:14px;font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;font-size:14px}
+.facts b{display:block;font-size:17px;font-weight:500}
+.out{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.out span{border:1px solid currentColor;padding:2px 8px}
+.card a.go{font-size:15px;margin-top:auto}
+.empty{border:1px solid var(--line);padding:22px;font-size:17px}
+</style>
+<section class="sec"><div class="w">
+  <h2>Passed the filters</h2>
+  <p class="lede mute">Ranked by score: trading volume against pool size, buyer share, how spread out the holders are, and the last hour's move. Passing means no known trap was found. It is not a buy signal.</p>
+  <div id="pass" class="cards"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--con);vertical-align:top}
+th{font-weight:500;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="sec"><div class="w">
+  <h2>Rejected, and why</h2>
+  <p class="lede mute">Each token failed at least one hard rule. The first reason listed is usually enough to walk away.</p>
+  <table class="stack"><thead><tr><th>Token</th><th>Chain</th><th class="n">Liquidity</th><th class="n">Score</th><th>Reasons</th></tr></thead><tbody id="fail"></tbody></table>
+</div></section>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.board h3{font-size:20px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.bar i{display:block;height:14px;background:var(--con);position:relative}
+.bar i em{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.p i em{background:var(--y)}
+.bar span:last-child{text-align:right}
+.note{font-size:14px;margin-top:6px}
+</style>
+<section class="sec"><div class="w">
+  <h2>Does the filter work?</h2>
+  <p class="lede mute">Every token keeps being priced at one hour, one day and one week after first sight. If the filter is useful, passed tokens should end up wiped out less often than rejected ones. This fills in as outcomes arrive.</p>
+  <div class="board" id="card"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px}
+.two h3{font-size:20px;margin-bottom:10px}
+.rules{margin:0;padding-left:1.1em}
+.rules li{margin:4px 0}
+</style>
+<section class="sec"><div class="w two">
+  <div>
+    <h3>Most common reasons to reject</h3>
+    <div id="reasons"></div>
+  </div>
+  <div>
+    <h3>Rules in force</h3>
+    <ul class="rules">
+      <li>Pool liquidity at least $10k, pool under 72 hours old</li>
+      <li>No live mint or freeze authority, owner can't change balances</li>
+      <li>No honeypot, transfer fee or hook, sell tax at most 10%</li>
+      <li>Top 10 wallets, pool excluded, hold at most 40%</li>
+      <li>At least 80% of the liquidity burned or locked</li>
+      <li>No danger flag from RugCheck (Solana)</li>
+    </ul>
+    <p class="note mute">Score weights: volume against liquidity 35%, buyer share 30%, holder spread 20%, one-hour move 15%.</p>
+  </div>
+</div></section>
+
+<style>
+footer{padding:28px 0 48px;font-size:14px}
+#runs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+#runs i{width:14px;height:22px;background:var(--con);display:block}
+#runs i.ok{background:var(--ink)}
+</style>
+<footer><div class="w">
+  <div class="mute" id="runtxt">Runs every hour.</div>
+  <div id="runs" aria-label="Recent runs"></div>
+  <p class="mute">Sources: GeckoTerminal, DexScreener, GoPlus, RugCheck, Helius. Data, not advice: the filter removes known traps, and most new tokens still go to zero.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=v=>v==null?'–':'$'+(v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?(v/1e3).toFixed(v>=1e4?0:1)+'k':Math.round(v));
+const pct=v=>v==null?'–':(v>0?'+':'')+(Math.abs(v)>=100?Math.round(v):v.toFixed(1))+'%';
+const ago=s=>{const m=Math.round((Date.now()/1e3-s)/60);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const chainName=c=>c==='solana'?'Solana':c==='base'?'Base':c;
+let D=null,chain='all',win=24;
+
+function pick(){
+  const cut=Date.now()/1e3-win*3600;
+  return D.tokens.filter(t=>t.first_seen>=cut&&(chain==='all'||t.chain===chain));
+}
+function outcome(t){
+  const o=[['1h',t.ret_1h],['1d',t.ret_1d],['7d',t.ret_7d]].filter(x=>x[1]!=null).map(x=>`<span>${x[0]} ${esc(pct(x[1]))}</span>`).join('');
+  return o||'<span>outcome pending</span>';
+}
+function render(){
+  const ts=pick();
+  const pass=ts.filter(t=>t.verdict==='pass').sort((a,b)=>b.score-a.score);
+  const fail=ts.filter(t=>t.verdict!=='pass').sort((a,b)=>b.first_seen-a.first_seen);
+  const best=pass[0];
+  $('#title').textContent=ts.length
+    ?`${pass.length} of ${ts.length} new pools passed${best?`, ${best.symbol} leads with ${best.score}`:''}`
+    :'No new pools in this window yet';
+  $('#pass').innerHTML=pass.length?pass.map((t,i)=>{
+    const href=/^https:\/\//.test(t.url||'')?t.url:'';
+    return `<article class="card${i===0?' top':''}">
+      <div class="hd"><div><h3>${esc(t.symbol)}</h3><div class="mute">${esc(chainName(t.chain))} · ${esc(t.dex)} · ${esc(t.age_h)}h old</div></div>
+      <div class="sc">${esc(t.score)}<small>/100</small></div></div>
+      <div class="facts">
+        <div><b>${esc(usd(t.liq_usd))}</b><span class="mute">liquidity</span></div>
+        <div><b>${esc(usd(t.fdv))}</b><span class="mute">FDV</span></div>
+        <div><b>${esc(pct(t.pc_h1))}</b><span class="mute">last hour</span></div>
+        <div><b>${t.top10_pct==null?'–':esc(t.top10_pct)+'%'}</b><span class="mute">top 10 hold</span></div>
+        <div><b>${t.lp_locked_pct==null?'–':esc(Math.round(t.lp_locked_pct))+'%'}</b><span class="mute">LP locked</span></div>
+        <div><b>${esc(t.buys_h1??'–')}/${esc(t.sells_h1??'–')}</b><span class="mute">buys/sells 1h</span></div>
+      </div>
+      <div class="out">${outcome(t)}${t.dead?'<span>liquidity gone</span>':''}</div>
+      <div class="mute">First seen ${esc(ago(t.first_seen))}${t.paid_profile?' · paid DexScreener profile':''}${t.boosted?' · boosted':''}</div>
+      ${href?`<a class="go" href="${esc(href)}">Open chart on DexScreener</a>`:''}
+    </article>`}).join(''):'<div class="empty">Nothing passed in this window. That is a normal hour.</div>';
+  $('#fail').innerHTML=fail.slice(0,60).map(t=>`<tr><td>${esc(t.symbol)}</td><td>${esc(chainName(t.chain))}</td><td class="n">${esc(usd(t.liq_usd))}</td><td class="n">${esc(t.score)}</td><td>${esc((t.fails||[]).join('; '))}</td></tr>`).join('')
+    ||'<tr><td colspan="5" class="mute">No rejections in this window.</td></tr>';
+}
+function renderStatic(){
+  const last=D.runs[D.runs.length-1];
+  $('#meta').innerHTML=`<span>Last scan ${esc(last?ago(last.ts):'never')}</span><span>${esc(D.total_tracked)} tokens tracked so far</span><span>Solana and Base, pools under 72 hours old</span>`;
+  $('#runtxt').textContent=`Runs every hour. Last ${D.runs.length} runs, dark means it ran clean:`;
+  $('#runs').innerHTML=D.runs.map(r=>`<i class="${r.errors<=2?'ok':''}" title="${esc(new Date(r.ts*1e3).toLocaleString())}: ${esc(r.new)} new, ${esc(r.passed)} passed"></i>`).join('');
+  const H={'1h':'One hour after first sight','1d':'One day after','7d':'One week after'};
+  $('#card').innerHTML=Object.entries(D.scorecard).map(([h,g])=>{
+    const p=g.pass||{n:0},f=g.fail||{n:0};
+    if(!p.n&&!f.n)return `<div><h3>${H[h]}</h3><p class="note mute">No outcomes yet. The first ${h==='1h'?'arrive an hour after the first scan':h==='1d'?'arrive tomorrow':'arrive in a week'}.</p></div>`;
+    const row=(lab,cls,v,n)=>`<div class="bar ${cls}"><span>${lab}</span><i><em style="width:${Math.max(0,Math.min(100,v||0))}%"></em></i><span>${n?esc(v)+'%':'–'}</span></div>`;
+    return `<div><h3>${H[h]}</h3>
+      <p class="note mute">Wiped out (down 80% or more)</p>${row('Passed','p',p.wiped,p.n)}${row('Rejected','',f.wiped,f.n)}
+      <p class="note mute">Doubled or better</p>${row('Passed','p',p.doubled,p.n)}${row('Rejected','',f.doubled,f.n)}
+      <p class="note mute">Median move: passed ${p.n?esc(pct(p.median)):'–'} (${esc(p.n)}), rejected ${f.n?esc(pct(f.median)):'–'} (${esc(f.n)})</p></div>`;
+  }).join('');
+  const mx=Math.max(1,...D.fail_reasons.map(r=>r[1]));
+  $('#reasons').innerHTML=D.fail_reasons.slice(0,8).map(([k,v])=>`<div class="bar"><span style="grid-column:1/-1">${esc(k)}</span></div><div class="bar" style="grid-template-columns:minmax(0,1fr) 3em;margin-top:-4px"><i><em style="width:${v/mx*100}%"></em></i><span>${esc(v)}</span></div>`).join('')||'<p class="note mute">None yet.</p>';
+}
+document.querySelectorAll('[data-chain]').forEach(b=>b.addEventListener('click',()=>{chain=b.dataset.chain;document.querySelectorAll('[data-chain]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)render()}));
+document.querySelectorAll('[data-win]').forEach(b=>b.addEventListener('click',()=>{win=+b.dataset.win;document.querySelectorAll('[data-win]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)render()}));
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;renderStatic();render()}).catch(()=>{$('#title').textContent='Could not load the scan data'});
+}
+</script>
+</body>
+</html>
