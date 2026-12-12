@@ -1,3 +1,4 @@
 {"ts": 1797092226, "per_chain": {"solana": {"candidates": 52, "young_liquid": 9}, "base": {"candidates": 16, "young_liquid": 0}}, "new": 9, "passed": 5, "snapshots": 0, "calls": 49, "errors": 1, "rate_limited": 3}
 {"ts": 1797095981, "per_chain": {"solana": {"candidates": 81, "young_liquid": 18}, "base": {"candidates": 86, "young_liquid": 52}}, "new": 68, "passed": 8, "snapshots": 9, "calls": 159, "errors": 1, "rate_limited": 5}
 {"ts": 1797097737, "per_chain": {"solana": {"candidates": 61, "young_liquid": 10}, "base": {"candidates": 38, "young_liquid": 9}}, "new": 19, "passed": 4, "snapshots": 0, "calls": 86, "errors": 1, "rate_limited": 7}
+{"ts": 1797098752, "per_chain": {"solana": {"candidates": 49, "young_liquid": 3}, "base": {"candidates": 39, "young_liquid": 4}}, "new": 7, "passed": 1, "hot": 1, "rechecked": 0, "passed_on_recheck": 0, "snapshots": 0, "calls": 57, "errors": 3, "rate_limited": 8}
