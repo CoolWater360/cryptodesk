@@ -21,6 +21,9 @@ MAX_AGE_H = 72              # only pools younger than this
 MAX_TOP10_PCT = 40          # top 10 holders, pool excluded
 MIN_LP_LOCKED_PCT = 80      # share of LP burned or locked
 MAX_SELL_TAX = 0.10         # Base only
+MIN_AGE_H = 1.0             # cooling-off: younger pools are "too hot", re-checked each run
+MAX_PC_H1 = 100             # cooling-off: up more than this % in the last hour is "too hot"
+MAX_LAUNCH_WALLETS = 20     # Solana: this many wallets buying in the first 3 blocks = bundled launch
 SNAPSHOTS = {"1h": 3600, "1d": 86400, "7d": 7 * 86400}
 SNAP_TOLERANCE = {"1h": 3 * 3600, "1d": 12 * 3600, "7d": 2 * 86400}
 
@@ -211,6 +214,42 @@ def solana_top10(addr, pool_base_amount):
     return round(sum(sorted(accts, reverse=True)[:10]) / supply * 100, 1)
 
 
+def launch_bundle(mint, slots=3):
+    """Solana: wallets that bought in the first `slots` blocks, and the share of supply they took.
+    Many distinct wallets in the launch block means one operator split a bundle across fresh wallets."""
+    key = os.environ.get("HELIUS_API_KEY")
+    if not key:
+        return {}
+    rpc = f"https://mainnet.helius-rpc.com/?api-key={key}"
+    r = get(rpc, {"jsonrpc": "2.0", "id": 1, "method": "getTransactionsForAddress",
+                  "params": [mint, {"transactionDetails": "full", "sortOrder": "asc", "limit": 100,
+                                    "encoding": "jsonParsed", "maxSupportedTransactionVersion": 1,
+                                    "filters": {"status": "succeeded"}}]}, pause=0.1)
+    txs = ((r or {}).get("result") or {}).get("data") or []
+    sup = get(rpc, {"jsonrpc": "2.0", "id": 1, "method": "getTokenSupply", "params": [mint]}, pause=0.1)
+    try:
+        supply = float(sup["result"]["value"]["uiAmount"])
+    except Exception:
+        return {}
+    if not txs or not supply:
+        return {}
+    s0, got = txs[0]["slot"], {}
+    for tx in txs:
+        if tx["slot"] - s0 >= slots:
+            break
+        m = tx.get("meta") or {}
+        pre = {b.get("owner"): float(b["uiTokenAmount"]["uiAmount"] or 0) for b in m.get("preTokenBalances", []) if b.get("mint") == mint}
+        for b in m.get("postTokenBalances", []):
+            o = b.get("owner")
+            d = float(b["uiTokenAmount"]["uiAmount"] or 0) - pre.get(o, 0)
+            if b.get("mint") == mint and d > 0:
+                got[o] = got.get(o, 0) + d
+    vals = sorted(got.values(), reverse=True)
+    if vals and vals[0] / supply > 0.5:      # the bonding curve / pool receiving supply is not a buyer
+        vals = vals[1:]
+    return {"launch_wallets": len(vals), "launch_share": round(sum(vals) / supply * 100, 1)}
+
+
 # ---- verdict and score -----------------------------------------------------
 def judge(t):
     fails = []
@@ -218,6 +257,8 @@ def judge(t):
         fails.append("liquidity under $10k")
     if t.get("age_h") is not None and t["age_h"] > MAX_AGE_H:
         fails.append("older than 72h")
+    if (t.get("launch_wallets") or 0) >= MAX_LAUNCH_WALLETS:
+        fails.append(f"bundled launch: {t['launch_wallets']} wallets bought in the first 3 blocks")
     if t.get("mintable"):
         fails.append("mint authority live")
     if t.get("freezable"):
@@ -245,15 +286,27 @@ def judge(t):
     return fails
 
 
+def hot(t):
+    """Cooling-off: not a fail, re-checked on later runs."""
+    h = []
+    if t.get("age_h") is not None and t["age_h"] < MIN_AGE_H:
+        h.append("too hot: under 1h old")
+    if (t.get("pc_h1") or 0) > MAX_PC_H1:
+        h.append(f"too hot: up {t['pc_h1']:.0f}% in the last hour")
+    return h
+
+
 def score(t):
-    """0-100. Activity relative to size, buy pressure, holder spread, early momentum."""
+    """0-100. Activity relative to size, steady buy pressure, holder spread, no sudden spike."""
     liq = max(t.get("liq_usd") or 1, 1)
-    turnover = min((t.get("vol_h1") or 0) / liq, 3) / 3          # 1h volume vs liquidity
-    b, s = t.get("buys_h1") or 0, t.get("sells_h1") or 0
-    pressure = b / (b + s) if b + s >= 20 else 0.5               # buy share, needs 20+ trades
-    spread = 1 - min((t.get("top10_pct") or 40) / 40, 1)         # lower concentration is better
-    mom = max(min((t.get("pc_h1") or 0) / 50, 1), -1)            # 1h price change, capped
-    raw = 0.35 * turnover + 0.30 * pressure + 0.20 * spread + 0.15 * (mom + 1) / 2
+    turnover = min((t.get("vol_h1") or 0) / liq, 3) / 3                       # 1h volume vs liquidity
+    b, s_ = (t.get("buys_h6") or t.get("buys_h1") or 0), (t.get("sells_h6") or t.get("sells_h1") or 0)
+    pressure = b / (b + s_) if b + s_ >= 20 else 0.5                         # buyer share over 6h
+    spread = 1 - min((t.get("top10_pct") or 40) / 40, 1)                     # lower concentration is better
+    h6 = (t.get("vol_h6") or 0) / 6
+    spike = (t.get("vol_h1") or 0) / h6 if h6 else 1                         # last hour vs 6h hourly average
+    steady = 1 - min(max(spike - 1, 0) / 4, 1)                               # 1x = steady, 5x+ = spike
+    raw = 0.30 * turnover + 0.30 * pressure + 0.25 * spread + 0.15 * steady
     return round(raw * 100)
 
 
@@ -273,6 +326,9 @@ def build_doc(chain, addr, pair, now, flags):
          "vol_h1": fnum((pair.get("volume") or {}).get("h1")),
          "vol_h24": fnum((pair.get("volume") or {}).get("h24")),
          "buys_h1": tx.get("buys"), "sells_h1": tx.get("sells"),
+         "buys_h6": ((pair.get("txns") or {}).get("h6") or {}).get("buys"),
+         "sells_h6": ((pair.get("txns") or {}).get("h6") or {}).get("sells"),
+         "vol_h6": fnum((pair.get("volume") or {}).get("h6")),
          "pc_h1": fnum((pair.get("priceChange") or {}).get("h1")),
          "pc_h24": fnum((pair.get("priceChange") or {}).get("h24")),
          "socials": len(((pair.get("info") or {}).get("socials")) or []),
@@ -285,16 +341,62 @@ def build_doc(chain, addr, pair, now, flags):
     else:
         t.update(goplus_base(addr))
     t["fails"] = judge(t)
-    t["verdict"] = "pass" if not t["fails"] else "fail"
+    if chain == "solana" and not t["fails"]:          # bundle check only where it can still change the verdict
+        t.update(launch_bundle(addr))
+        t["fails"] = judge(t)
+    t["hot"] = hot(t)
+    t["verdict"] = "fail" if t["fails"] else "hot" if t["hot"] else "pass"
     t["score"] = score(t)
+    if t["verdict"] == "pass":
+        t["passed_at"], t["price_pass"] = int(now), t["price0"]
     return t
+
+
+def recheck_hot(tracked, now):
+    """Re-judge tokens parked as too hot, with fresh market data; safety results are kept."""
+    out, by_chain = [], {}
+    for t in tracked:
+        if t.get("verdict") == "hot" and now - t["first_seen"] <= MAX_AGE_H * 3600:
+            by_chain.setdefault(t["chain"], []).append(t)
+    for chain, ts in by_chain.items():
+        pairs = best_pairs(chain, [t["address"] for t in ts])
+        for t in ts:
+            p = pairs.get(t["address"])
+            if not p:
+                continue
+            fresh = build_market(t, p, now)
+            u = {"id": t["id"], **fresh}
+            merged = {**t, **fresh}
+            if chain == "solana" and "launch_wallets" not in t:
+                u.update(launch_bundle(t["address"]))
+                merged.update(u)
+            u["fails"] = judge(merged)
+            u["hot"] = hot(merged)
+            u["verdict"] = "fail" if u["fails"] else "hot" if u["hot"] else "pass"
+            u["score"] = score(merged)
+            if u["verdict"] == "pass":
+                u["passed_at"], u["price_pass"] = int(now), fnum(p.get("priceUsd"))
+            out.append(u)
+    return out
+
+
+def build_market(t, pair, now):
+    liq = pair.get("liquidity") or {}
+    tx1 = (pair.get("txns") or {}).get("h1") or {}
+    tx6 = (pair.get("txns") or {}).get("h6") or {}
+    created = (pair.get("pairCreatedAt") or 0) / 1000
+    return {"age_h": round((now - created) / 3600, 1) if created else t.get("age_h"),
+            "liq_usd": fnum(liq.get("usd")), "fdv": fnum(pair.get("fdv")),
+            "vol_h1": fnum((pair.get("volume") or {}).get("h1")), "vol_h6": fnum((pair.get("volume") or {}).get("h6")),
+            "buys_h1": tx1.get("buys"), "sells_h1": tx1.get("sells"), "buys_h6": tx6.get("buys"), "sells_h6": tx6.get("sells"),
+            "pc_h1": fnum((pair.get("priceChange") or {}).get("h1")), "rechecked_at": int(now)}
 
 
 def snapshots(tracked, now):
     """Outcome snapshots for tokens whose 1h/1d/7d mark has come."""
     due = {}
     for t in tracked:
-        age = now - (t.get("first_seen") or now)
+        age = now - (t.get("passed_at") or t.get("first_seen") or now)
         for k, secs in SNAPSHOTS.items():
             if t.get(f"ret_{k}") is None and secs <= age <= secs + SNAP_TOLERANCE[k]:
                 due.setdefault(t["chain"], []).append((t, k))
@@ -311,7 +413,7 @@ def snapshots(tracked, now):
                 continue
             px = fnum(p.get("priceUsd"))
             liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
-            p0 = t.get("price0")
+            p0 = t.get("price_pass") or t.get("price0")
             u[f"liq_{k}"] = liq
             u[f"ret_{k}"] = round((px / p0 - 1) * 100, 1) if px and p0 else None
             if liq < 1000:
@@ -382,9 +484,16 @@ def main():
                 doc["organic"] = organic[addr]
             new.append(doc)
 
+    rechecks = recheck_hot(tracked, now)
     updates = snapshots(tracked, now)
+    ids = {u["id"]: u for u in updates}
+    for r in rechecks:
+        ids.setdefault(r["id"], {"id": r["id"]}).update(r)
+    updates = list(ids.values())
     log = {"ts": int(now), "per_chain": per_chain, "new": len(new),
            "passed": sum(t["verdict"] == "pass" for t in new),
+           "hot": sum(t["verdict"] == "hot" for t in new),
+           "rechecked": len(rechecks), "passed_on_recheck": sum(r["verdict"] == "pass" for r in rechecks),
            "snapshots": len(updates), **STATS}
     save(a.data, files, new, updates, log)
     print(json.dumps(log))

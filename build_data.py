@@ -5,7 +5,7 @@ import glob, json, os, statistics, time
 KEEP = ["id", "chain", "address", "symbol", "name", "dex", "url", "first_seen", "age_h",
         "liq_usd", "fdv", "vol_h1", "buys_h1", "sells_h1", "pc_h1", "top10_pct",
         "lp_locked_pct", "rug_score", "paid_profile", "boosted", "verdict", "fails", "score",
-        "ret_1h", "ret_1d", "ret_7d", "dead", "organic"]
+        "ret_1h", "ret_1d", "ret_7d", "dead", "organic", "hot", "launch_wallets", "launch_share", "passed_at"]
 
 
 def main(data="data", out="dashboard/data.json"):
@@ -32,8 +32,8 @@ def main(data="data", out="dashboard/data.json"):
                             "wiped": round(100 * sum(x <= -80 for x in rets) / len(rets))}
     fail_counts = {}
     for r in rows:
-        for f in r.get("fails") or []:
-            key = f.split(" hold ")[0].split(" only ")[0]
+        for f in (r.get("fails") or []) + (r.get("hot") or []):
+            key = f.split(" hold ")[0].split(" only ")[0].split(":")[0]
             fail_counts[key] = fail_counts.get(key, 0) + 1
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
