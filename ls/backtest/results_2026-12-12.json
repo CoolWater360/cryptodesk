@@ -1,0 +1,226 @@
+{
+ "fwd7": {
+  "all": {
+   "mean_pct": -0.14,
+   "days": 1133
+  },
+  "long": {
+   "mean_pct": -0.06,
+   "days": 1133
+  },
+  "short": {
+   "mean_pct": -0.45,
+   "days": 1133
+  },
+  "risk-off_ls": {
+   "mean_pct": -2.06,
+   "days": 490
+  },
+  "risk-on_ls": {
+   "mean_pct": 2.42,
+   "days": 422
+  },
+  "mixed_ls": {
+   "mean_pct": 1.95,
+   "days": 221
+  }
+ },
+ "desk": {
+  "all": {
+   "n": 1819,
+   "win": 0.451,
+   "avg_r": 0.036,
+   "total_r": 66.3,
+   "pf": 1.08,
+   "ret_pct": 42.4,
+   "max_dd_pct": -19.0,
+   "exits": {
+    "target": 284,
+    "stop": 706,
+    "time": 829
+   }
+  },
+  "long": {
+   "n": 975,
+   "win": 0.368,
+   "avg_r": -0.035,
+   "total_r": -34.1,
+   "pf": 0.94,
+   "ret_pct": -7.8,
+   "max_dd_pct": -36.3,
+   "exits": {
+    "target": 206,
+    "stop": 463,
+    "time": 306
+   }
+  },
+  "short": {
+   "n": 844,
+   "win": 0.546,
+   "avg_r": 0.119,
+   "total_r": 100.4,
+   "pf": 1.35,
+   "ret_pct": 50.2,
+   "max_dd_pct": -18.9,
+   "exits": {
+    "target": 78,
+    "stop": 243,
+    "time": 523
+   }
+  },
+  "by_regime": {
+   "risk-on": {
+    "n": 666,
+    "win": 0.375,
+    "avg_r": 0.004,
+    "total_r": 2.9,
+    "pf": 1.01,
+    "ret_pct": 1.5,
+    "max_dd_pct": -30.4,
+    "exits": {
+     "target": 157,
+     "stop": 325,
+     "time": 184
+    }
+   },
+   "mixed": {
+    "n": 625,
+    "win": 0.47,
+    "avg_r": 0.061,
+    "total_r": 37.8,
+    "pf": 1.14,
+    "ret_pct": 28.2,
+    "max_dd_pct": -9.1,
+    "exits": {
+     "target": 95,
+     "stop": 231,
+     "time": 299
+    }
+   },
+   "risk-off": {
+    "n": 528,
+    "win": 0.523,
+    "avg_r": 0.048,
+    "total_r": 25.6,
+    "pf": 1.14,
+    "ret_pct": 12.8,
+    "max_dd_pct": -21.5,
+    "exits": {
+     "target": 32,
+     "stop": 150,
+     "time": 346
+    }
+   }
+  },
+  "by_year": {
+   "2023": {
+    "n": 103,
+    "win": 0.544,
+    "avg_r": 0.52,
+    "total_r": 53.6,
+    "pf": 2.35,
+    "ret_pct": 26.8,
+    "max_dd_pct": -4.1,
+    "exits": {
+     "target": 41,
+     "stop": 35,
+     "time": 27
+    }
+   },
+   "2024": {
+    "n": 628,
+    "win": 0.406,
+    "avg_r": -0.014,
+    "total_r": -8.8,
+    "pf": 0.97,
+    "ret_pct": -0.4,
+    "max_dd_pct": -19.0,
+    "exits": {
+     "target": 106,
+     "stop": 248,
+     "time": 274
+    }
+   },
+   "2025": {
+    "n": 571,
+    "win": 0.494,
+    "avg_r": 0.049,
+    "total_r": 27.8,
+    "pf": 1.12,
+    "ret_pct": 17.0,
+    "max_dd_pct": -14.0,
+    "exits": {
+     "target": 69,
+     "stop": 207,
+     "time": 295
+    }
+   },
+   "2026": {
+    "n": 517,
+    "win": 0.439,
+    "avg_r": -0.012,
+    "total_r": -6.3,
+    "pf": 0.97,
+    "ret_pct": -0.9,
+    "max_dd_pct": -17.0,
+    "exits": {
+     "target": 68,
+     "stop": 216,
+     "time": 233
+    }
+   }
+  }
+ },
+ "no_regime_filter": {
+  "long": {
+   "n": 1390,
+   "win": 0.368,
+   "avg_r": -0.064,
+   "total_r": -88.8,
+   "pf": 0.88,
+   "ret_pct": -44.4,
+   "max_dd_pct": -74.5,
+   "exits": {
+    "target": 253,
+    "stop": 632,
+    "time": 505
+   }
+  },
+  "short": {
+   "n": 1223,
+   "win": 0.515,
+   "avg_r": 0.043,
+   "total_r": 52.8,
+   "pf": 1.11,
+   "ret_pct": 26.4,
+   "max_dd_pct": -29.0,
+   "exits": {
+    "target": 99,
+    "stop": 419,
+    "time": 705
+   }
+  }
+ },
+ "random": {
+  "runs": 100,
+  "avg_r_median": 0.023,
+  "avg_r_p5_p95": [
+   0.007,
+   0.038
+  ],
+  "long_avg_median": -0.059,
+  "short_avg_median": 0.101,
+  "desk_percentile_all": 89,
+  "desk_percentile_long": 88,
+  "desk_percentile_short": 94
+ },
+ "regime_days": {
+  "risk-off": 496,
+  "risk-on": 422,
+  "mixed": 221
+ },
+ "period": [
+  "2023-05-31",
+  "2026-12-11"
+ ]
+}
