@@ -9,7 +9,7 @@ fills in T+1h / T+1d / T+7d outcomes on later runs, logs each run to
 data/runs.jsonl. Sources: GeckoTerminal, DexScreener, GoPlus, RugCheck,
 Helius RPC (Solana holders; falls back to the public RPC without a key).
 """
-import argparse, json, os, time, urllib.request, urllib.error
+import argparse, calendar, json, os, time, urllib.request, urllib.error
 
 UA = {"User-Agent": "Mozilla/5.0 cryptodesk", "Accept": "application/json"}
 CHAINS = {"solana": {"gt": "solana", "ds": "solana"},
@@ -68,10 +68,10 @@ def gecko_candidates(chain):
     """Token addresses from GeckoTerminal new pools (3 pages) and 1h trending."""
     net = CHAINS[chain]["gt"]
     addrs = []
-    urls = [f"https://api.geckoterminal.com/api/v2/networks/{net}/new_pools?page={p}" for p in (1,)]
-    urls.append(f"https://api.geckoterminal.com/api/v2/networks/{net}/trending_pools?duration=1h")
+    urls = [f"https://api.geckoterminal.com/api/v2/networks/{net}/new_pools?page={p}" for p in (1, 2, 3)]
+    urls += [f"https://api.geckoterminal.com/api/v2/networks/{net}/trending_pools?duration={d}" for d in ("5m", "1h", "6h")]
     for u in urls:
-        d = get(u, pause=3.0)
+        d = get(u, pause=4.0)
         if not d or "data" not in d:
             continue
         for p in d["data"]:
@@ -101,6 +101,27 @@ def dexscreener_candidates():
     return out, flags
 
 
+def jupiter_candidates():
+    """Solana tokens under 72h old from Jupiter's recent and ranked lists, with organic score."""
+    out, organic = set(), {}
+    now = time.time()
+    urls = ["https://lite-api.jup.ag/tokens/v2/recent"]
+    urls += [f"https://lite-api.jup.ag/tokens/v2/{c}/{iv}?limit=100" for c in ("toptrending", "toptraded", "toporganicscore") for iv in ("5m", "1h", "6h")]
+    for u in urls:
+        for t in get(u, pause=0.3) or []:
+            fp = (t.get("firstPool") or {}).get("createdAt") or t.get("createdAt")
+            if not fp:
+                continue
+            try:
+                age_h = (now - calendar.timegm(time.strptime(fp[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600
+            except ValueError:
+                continue
+            if age_h <= MAX_AGE_H and (t.get("liquidity") or 0) >= MIN_LIQ_USD:
+                out.add(t["id"])
+                organic[t["id"]] = round(t.get("organicScore") or 0)
+    return out, organic
+
+
 # ---- market data -----------------------------------------------------------
 def best_pairs(chain, addrs):
     """DexScreener: most liquid pair per token, batched 30 at a time."""
@@ -108,10 +129,12 @@ def best_pairs(chain, addrs):
     addrs = list(dict.fromkeys(addrs))
     for i in range(0, len(addrs), 30):
         chunk = addrs[i:i + 30]
+        canon = {x.lower() if chain != "solana" else x: x for x in chunk}   # EVM addresses: match case-insensitively
         d = get(f"https://api.dexscreener.com/tokens/v1/{CHAINS[chain]['ds']}/{','.join(chunk)}") or []
         for p in d:
             a = p.get("baseToken", {}).get("address")
-            if not a or a not in chunk:
+            a = canon.get(a.lower() if a and chain != "solana" else a)
+            if not a:
                 continue
             liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
             if a not in res or liq > fnum((res[a].get("liquidity") or {}).get("usd"), 0):
@@ -330,7 +353,7 @@ def save(data_dir, files, new, updates, log):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data")
-    ap.add_argument("--max-new", type=int, default=60)
+    ap.add_argument("--max-new", type=int, default=100)
     a = ap.parse_args()
     now = time.time()
     os.makedirs(os.path.join(a.data, "tokens"), exist_ok=True)
@@ -338,9 +361,11 @@ def main():
     known = {t["id"] for t in tracked}
 
     ds, flags = dexscreener_candidates()
+    jup, organic = jupiter_candidates()
     new, per_chain = [], {}
     for chain in CHAINS:
-        cands = list(dict.fromkeys(gecko_candidates(chain) + list(ds[chain])))
+        extra = list(jup) if chain == "solana" else []
+        cands = list(dict.fromkeys(gecko_candidates(chain) + list(ds[chain]) + extra))
         cands = [c for c in cands if f"{chain}_{c}" not in known]
         pairs = best_pairs(chain, cands)
         keep = []
@@ -352,7 +377,10 @@ def main():
         keep.sort(key=lambda x: -fnum((x[1].get("liquidity") or {}).get("usd"), 0))
         per_chain[chain] = {"candidates": len(cands), "young_liquid": len(keep)}
         for addr, p in keep[: a.max_new // len(CHAINS)]:
-            new.append(build_doc(chain, addr, p, now, flags))
+            doc = build_doc(chain, addr, p, now, flags)
+            if addr in organic:
+                doc["organic"] = organic[addr]
+            new.append(doc)
 
     updates = snapshots(tracked, now)
     log = {"ts": int(now), "per_chain": per_chain, "new": len(new),

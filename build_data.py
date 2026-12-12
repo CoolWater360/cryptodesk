@@ -5,7 +5,7 @@ import glob, json, os, statistics, time
 KEEP = ["id", "chain", "address", "symbol", "name", "dex", "url", "first_seen", "age_h",
         "liq_usd", "fdv", "vol_h1", "buys_h1", "sells_h1", "pc_h1", "top10_pct",
         "lp_locked_pct", "rug_score", "paid_profile", "boosted", "verdict", "fails", "score",
-        "ret_1h", "ret_1d", "ret_7d", "dead"]
+        "ret_1h", "ret_1d", "ret_7d", "dead", "organic"]
 
 
 def main(data="data", out="dashboard/data.json"):
