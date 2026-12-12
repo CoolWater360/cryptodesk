@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L/S desk</title>
+<meta name="claude:search" content="A daily long/short desk for established altcoin perpetuals on Hyperliquid. It shows the market regime, ranked long and short candidates with entry, stop, target and position size, sector pair trades, research notes on each pick, a paper book that scores every past pick, and a reference trader's live positions. Black, white and concrete grey with one yellow highlight, like a trading desk sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mute:light-dark(#66665f,#a3a29b);--con:light-dark(#d8d8d4,#2c2c2a);--line:light-dark(#111,#eceae4);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+a{color:inherit}
+input{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);padding:9px 10px;min-height:44px;width:9em;border-radius:0}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.sec{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(24px,3.4vw,34px)}
+.lede{margin:8px 0 20px;max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--con);vertical-align:top}
+th{font-weight:500;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--con)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 30px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(30px,5vw,50px);max-width:22ch}
+.figs{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.figs div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px}
+.figs b{display:block;font-size:26px;font-weight:500;line-height:1.1}
+.figs .y{background:var(--y);color:#111}.figs .y span{color:#4a4a3f}
+.acct{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px}
+</style>
+<header><div class="w">
+  <h1 id="title">Loading today's screen</h1>
+  <p class="lede mute" id="lean"></p>
+  <div class="figs" id="figs"></div>
+  <div class="acct"><label for="eq">Account size, $</label><input id="eq" type="number" inputmode="numeric" min="0" step="100" value="10000"><label for="rk">Risk per trade, %</label><input id="rk" type="number" inputmode="decimal" min="0.1" max="5" step="0.1" value="0.5"><span class="mute">Sizes below update from these.</span></div>
+</div></header>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.top{background:var(--y);color:#111}.card.top .mute{color:#4a4a3f}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3{font-size:28px}
+.sc{font-size:38px;font-weight:700;line-height:1}.sc small{font-size:14px;font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;font-size:14px}
+.facts b{display:block;font-size:17px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.tags span{border:1px solid currentColor;padding:1px 7px}
+.note{font-size:15px;border-top:1px solid currentColor;padding-top:10px}
+.note .v{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+.side h3{font-size:22px;margin-bottom:12px}
+</style>
+<section class="sec"><div class="w">
+  <h2 id="shH">Shorts</h2>
+  <p class="lede mute">Weakest against BTC over 7 and 30 days, in a downtrend, not yet crowded on the short side. Stop is twice the average daily range, target twice the risk.</p>
+  <div class="cards" id="shorts"></div>
+</div></section>
+<section class="sec"><div class="w">
+  <h2 id="loH">Longs</h2>
+  <p class="lede mute">Strongest against BTC, trend up or turning, funding not overheated.</p>
+  <div class="cards" id="longs"></div>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.pair{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px}
+.pair h3{font-size:24px}
+</style>
+<section class="sec"><div class="w">
+  <h2>Pair trades</h2>
+  <p class="lede mute">Long the strongest and short the weakest in the same sector, sized by beta so a BTC move mostly cancels out. These work in any regime.</p>
+  <div class="pairs" id="pairs"></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <h2>Market context</h2>
+  <div id="context" class="lede"></div>
+</div></section>
+
+<style>
+.k4 .figs{margin:14px 0 22px}
+.agree{font-weight:700}
+</style>
+<section class="sec k4"><div class="w">
+  <h2>What k4rl is doing</h2>
+  <p class="lede mute">His live Hyperliquid book, read from the chain. A reference point, not a signal: he sizes for a $3M account and cuts losers fast.</p>
+  <div class="figs" id="k4figs"></div>
+  <div class="two">
+    <div><h3 style="font-size:20px;margin-bottom:10px">Against today's picks</h3><div id="k4agree"></div>
+      <h3 style="font-size:20px;margin:22px 0 10px">Latest moves</h3><div id="k4moves"></div></div>
+    <div><h3 style="font-size:20px;margin-bottom:10px">Largest positions</h3>
+      <table class="stack"><thead><tr><th>Market</th><th>Side</th><th class="n">Size</th><th class="n">Lev</th><th class="n">P&amp;L</th></tr></thead><tbody id="k4pos"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.bars .bar{display:grid;grid-template-columns:5em minmax(0,1fr) 7em;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.bar i{display:block;height:14px;background:var(--con);position:relative}
+.bar i em{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+</style>
+<section class="sec"><div class="w">
+  <h2>Paper book</h2>
+  <p class="lede mute">Every day's picks are logged at the price shown and settled when the stop or target is hit first, or marked after 14 days. R is a multiple of the risk taken: +2R is a target hit, −1R a stop. Same-day ties count as stops.</p>
+  <div class="two">
+    <div class="bars" id="card"></div>
+    <div><table class="stack"><thead><tr><th>Date</th><th>Pick</th><th>Side</th><th class="n">Result</th></tr></thead><tbody id="bookrows"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <h2>Every coin in the universe</h2>
+  <p class="lede mute">Liquid Hyperliquid perps: $3M+ open interest and $2M+ average daily volume. Price-to-revenue is market cap over a year of protocol revenue. FDV over market cap above 2 means a lot of supply is still to unlock.</p>
+  <div class="scroll"><table><thead><tr><th>Coin</th><th>Sector</th><th class="n">7d vs BTC</th><th class="n">30d vs BTC</th><th>Trend</th><th class="n">Funding /yr</th><th class="n">Price/rev</th><th class="n">FDV/mcap</th><th class="n">Long</th><th class="n">Short</th></tr></thead><tbody id="uni"></tbody></table></div>
+</div></section>
+
+<style>footer{padding:28px 0 48px;font-size:14px}</style>
+<footer><div class="w mute">
+  <p id="built"></p>
+  <p>Data: Hyperliquid, CoinGecko, DefiLlama; research notes from public news. Not advice. Perps are leveraged: a wrong position can lose more than its stop if price gaps, and funding is paid while you hold.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(v,d=0)=>v==null?'–':(v>0?'+':'')+(v*100).toFixed(d)+'%';
+const usd=v=>v==null?'–':'$'+(Math.abs(v)>=1e9?(v/1e9).toFixed(1)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(0)+'k':Math.round(v));
+const px=v=>v==null?'–':v>=1000?v.toLocaleString('en-US',{maximumFractionDigits:0}):v>=1?v.toFixed(3):v.toPrecision(4);
+const ago=s=>{const m=Math.round((Date.now()/1e3-s)/60);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+let D=null;
+const st={eq:10000,rk:0.5};
+try{const s=JSON.parse(localStorage.getItem('lsdesk')||'{}');if(s.eq)st.eq=s.eq;if(s.rk)st.rk=s.rk}catch(e){}
+$('#eq').value=st.eq;$('#rk').value=st.rk;
+
+function coin(c){return D.screen.coins.find(x=>x.coin===c)||{}}
+function tags(c,side){
+  const t=[],k=coin(c);
+  t.push(k.sector);
+  if(k.trend===1)t.push('uptrend');if(k.trend===-1)t.push('downtrend');
+  if(k.breakout===1)t.push('20-day high');if(k.breakout===-1)t.push('20-day low');
+  if(k.fdv_mcap>=2)t.push('unlock overhang '+k.fdv_mcap+'x');
+  if(k.mcap_to_rev!=null&&k.mcap_to_rev<10)t.push('cheap on revenue');
+  if(k.mcap_to_rev!=null&&k.mcap_to_rev>200)t.push('little revenue');
+  if(D.k4rl.positions.find(p=>p.coin===c))t.push('k4rl '+D.k4rl.positions.find(p=>p.coin===c).side);
+  return t.map(x=>`<span>${esc(x)}</span>`).join('');
+}
+function size(p){
+  if(p.size_note==='pairs only, against the regime')return 'Pairs only today';
+  const half=p.size_note==='half size'?0.5:1;
+  const notional=st.eq*(st.rk/100)/(p.stop_pct/100)*half;
+  return `${usd(notional)} position, ${usd(st.eq*st.rk/100*half)} at risk`;
+}
+function noteFor(c){
+  const n=(D.notes&&D.notes.coins||{})[c];
+  if(!n)return '';
+  return `<div class="note"><span class="v">${esc(n.verdict||'')}</span> ${esc(n.note||'')}${n.sources&&n.sources.length?`<div class="mute" style="font-size:13px;margin-top:4px">${n.sources.slice(0,3).map(u=>/^https:\/\//.test(u)?`<a href="${esc(u)}">${esc(new URL(u).hostname.replace('www.',''))}</a>`:'').join(' · ')}</div>`:''}</div>`;
+}
+function cards(list,side){
+  return list.map((p,i)=>{const k=coin(p.coin);return `<article class="card${i===0?' top':''}">
+    <div class="hd"><div><h3>${esc(p.coin)}</h3><div class="mute">${side==='short'?'Short':'Long'} · ${esc(p.size_note)}</div></div>
+    <div class="sc">${esc(side==='short'?k.short_score:k.long_score)}<small>/100</small></div></div>
+    <div class="facts">
+      <div><b>${esc(px(p.entry))}</b><span class="mute">entry</span></div>
+      <div><b>${esc(px(p.stop))}</b><span class="mute">stop (${esc(p.stop_pct)}%)</span></div>
+      <div><b>${esc(px(p.target))}</b><span class="mute">target, 2R</span></div>
+      <div><b>${esc(pct(k.rs30))}</b><span class="mute">30d vs BTC</span></div>
+      <div><b>${esc(pct(k.rs7))}</b><span class="mute">7d vs BTC</span></div>
+      <div><b>${k.funding_ann==null?'–':esc(k.funding_ann)+'%'}</b><span class="mute">funding /yr</span></div>
+    </div>
+    <div><b>${esc(size(p))}</b></div>
+    <div class="tags">${tags(p.coin,side)}</div>
+    ${noteFor(p.coin)}
+  </article>`}).join('');
+}
+function render(){
+  const s=D.screen;
+  $('#shorts').innerHTML=cards(s.shorts,'short');
+  $('#longs').innerHTML=cards(s.longs,'long');
+  $('#pairs').innerHTML=s.pairs.length?s.pairs.map(p=>{
+    const n=st.eq*(st.rk/100)/(p.stop_pct/100);
+    return `<div class="pair"><div class="mute">${esc(p.sector)}</div><h3>Long ${esc(p.long)} / short ${esc(p.short)}</h3>
+    <p>${esc(usd(n))} long ${esc(p.long)} against ${esc(usd(n*p.hedge_ratio))} short ${esc(p.short)} (hedge ratio ${esc(p.hedge_ratio)}). Close the pair if the spread moves ${esc(p.stop_pct)}% against you.</p>${noteFor(p.long+'/'+p.short)}</div>`}).join(''):'<p class="mute" style="padding:16px">No sector shows a wide enough gap today.</p>';
+}
+function renderStatic(){
+  const s=D.screen,b=s.btc;
+  const R={'risk-off':'Risk-off','risk-on':'Risk-on','mixed':'Mixed market'}[s.regime]||s.regime;
+  $('#title').textContent=`${R}: ${s.regime==='risk-off'?'lean short':s.regime==='risk-on'?'lean long':'trade pairs'}, ${s.shorts[0]&&s.regime!=='risk-on'?s.shorts[0].coin+' leads the shorts':s.longs[0]?s.longs[0].coin+' leads the longs':''}`;
+  $('#lean').textContent=s.lean+'. Screen from '+new Date(s.ts*1e3).toLocaleString()+'.';
+  $('#figs').innerHTML=[['BTC',px(b.px),'y'],['BTC 30 days',pct(b.r30)],['BTC 7 days',pct(b.r7)],['BTC vs 50-day avg',b.above_ema50?'above':'below'],['Alts above 50-day avg',Math.round(s.breadth*100)+'%'],['Coins screened',s.coins.length]].map(([l,v,c])=>`<div class="${c||''}"><b>${esc(v)}</b><span class="mute">${esc(l)}</span></div>`).join('');
+  $('#shH').textContent=s.regime==='risk-on'?'Shorts (pairs only today)':'Shorts';
+  $('#loH').textContent=s.regime==='risk-off'?'Longs (pairs only today)':'Longs';
+  const m=(D.notes&&D.notes.market)||'';
+  $('#context').innerHTML=m?`<p>${esc(m)}</p>${(D.notes.market_sources||[]).filter(u=>/^https:\/\//.test(u)).slice(0,4).map(u=>`<a href="${esc(u)}">${esc(new URL(u).hostname.replace('www.',''))}</a>`).join(' · ')}`:'<p class="mute">Research notes are written each morning by the daily run.</p>';
+  // k4rl
+  const k=D.k4rl,sm=k.summary_30d||{};
+  $('#k4figs').innerHTML=[['Account (perps)',usd(k.equity)],['Realised, 30 days',usd(sm.realised_30d)],['Closing trades won',sm.win_rate_closes==null?'–':Math.round(sm.win_rate_closes*100)+'%'],['Open positions',k.positions.length],['Shorts / longs',k.positions.filter(p=>p.side==='short').length+' / '+k.positions.filter(p=>p.side==='long').length]].map(([l,v])=>`<div><b>${esc(v)}</b><span class="mute">${esc(l)}</span></div>`).join('');
+  $('#k4agree').innerHTML=k.overlap.length?k.overlap.map(o=>`<p><span class="agree">${esc(o.coin)}</span>: we say ${esc(o.ours)}, he is ${esc(o.his)}. ${o.ours===o.his?'Agreement.':'Disagreement.'}</p>`).join(''):'<p class="mute">None of today\'s picks are in his book.</p>';
+  $('#k4moves').innerHTML=k.changes.length?k.changes.slice(0,10).map(c=>`<p>${esc(ago(c.ts))}: ${esc(c.event)} ${esc(c.coin)}, ${esc(usd(c.value))} at ${esc(c.lev)}x</p>`).join(''):'<p class="mute">Tracking started today. Opens, closes and size changes show here as they happen.</p>';
+  $('#k4pos').innerHTML=k.positions.slice(0,14).map(p=>`<tr><td>${esc(p.coin.replace('xyz:','')+(p.market!=='crypto'?' (stock)':''))}</td><td>${esc(p.side)}</td><td class="n">${esc(usd(p.value))}</td><td class="n">${esc(p.lev)}x</td><td class="n">${esc(usd(p.upnl))}</td></tr>`).join('');
+  // paper book
+  const c=D.scorecard;
+  $('#card').innerHTML=['long','short','pair'].map(sd=>{const x=c[sd]||{};return `<h3 style="font-size:20px;margin:6px 0">${sd==='pair'?'Pairs':sd==='long'?'Longs':'Shorts'}</h3>
+   <p class="mute" style="margin:0 0 8px;font-size:14px">${x.closed?`${x.closed} closed, won ${Math.round(x.win_rate*100)}%, average ${x.avg_r}R, total ${x.total_r}R`:'Nothing settled yet'} · ${x.open} open, ${x.open_r}R unrealised</p>`}).join('');
+  $('#bookrows').innerHTML=D.book_recent.slice(0,16).map(b=>`<tr><td>${esc(b.date)}</td><td>${esc(b.coin)}</td><td>${esc(b.side)}</td><td class="n">${b.status==='open'?esc((b.r_open??0)+'R open'):esc(b.status+' '+b.r+'R')}</td></tr>`).join('');
+  // universe
+  $('#uni').innerHTML=[...s.coins].sort((a,b)=>b.long_score-a.long_score).map(k=>`<tr><td>${esc(k.coin)}</td><td>${esc(k.sector)}</td><td class="n">${esc(pct(k.rs7))}</td><td class="n">${esc(pct(k.rs30))}</td><td>${k.trend===1?'up':k.trend===-1?'down':'flat'}</td><td class="n">${esc(k.funding_ann)}%</td><td class="n">${k.mcap_to_rev==null?'–':esc(k.mcap_to_rev)+'x'}</td><td class="n">${k.fdv_mcap==null?'–':esc(k.fdv_mcap)+'x'}</td><td class="n">${esc(k.long_score)}</td><td class="n">${esc(k.short_score)}</td></tr>`).join('');
+  $('#built').textContent='Built '+ago(D.built)+'. k4rl book read '+(k.ts?ago(k.ts):'never')+'.';
+}
+function save(){st.eq=Math.max(0,+$('#eq').value||0);st.rk=Math.min(5,Math.max(0.1,+$('#rk').value||0.5));try{localStorage.setItem('lsdesk',JSON.stringify(st))}catch(e){}if(D)render()}
+$('#eq').addEventListener('input',save);$('#rk').addEventListener('input',save);
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;renderStatic();render()}).catch(()=>{$('#title').textContent='Could not load the screen data'});
+}
+</script>
+</body>
+</html>

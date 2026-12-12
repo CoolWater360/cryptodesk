@@ -1,0 +1,12 @@
+{
+ "BTC": "Majors", "ETH": "Majors",
+ "SOL": "L1", "AVAX": "L1", "SUI": "L1", "APT": "L1", "NEAR": "L1", "DOT": "L1", "ADA": "L1", "ATOM": "L1", "TRX": "L1", "ALGO": "L1", "HBAR": "L1", "INJ": "L1", "SEI": "L1", "TON": "L1", "BNB": "L1", "MON": "L1", "XPL": "L1", "SAGA": "L1", "TIA": "L1", "KAS": "L1", "BERA": "L1", "S": "L1",
+ "ARB": "L2", "OP": "L2", "STRK": "L2", "POL": "L2", "MEGA": "L2", "IMX": "L2", "ZK": "L2", "MNT": "L2", "BLAST": "L2",
+ "XRP": "Payments", "XLM": "Payments", "LTC": "Payments", "BCH": "Payments",
+ "AAVE": "DeFi", "LDO": "DeFi", "PENDLE": "DeFi", "ENA": "DeFi", "ETHFI": "DeFi", "MORPHO": "DeFi", "SKY": "DeFi", "SYRUP": "DeFi", "WLFI": "DeFi", "COMP": "DeFi", "MKR": "DeFi", "EIGEN": "DeFi", "LINK": "DeFi", "ONDO": "DeFi", "ZRO": "DeFi",
+ "HYPE": "Exchanges", "UNI": "Exchanges", "CRV": "Exchanges", "JUP": "Exchanges", "AERO": "Exchanges", "RUNE": "Exchanges", "ASTER": "Exchanges", "LIT": "Exchanges", "PUMP": "Exchanges", "DYDX": "Exchanges", "GMX": "Exchanges", "RAY": "Exchanges", "CAKE": "Exchanges",
+ "FET": "AI", "TAO": "AI", "WLD": "AI", "VVV": "AI", "GRASS": "AI", "VIRTUAL": "AI", "RENDER": "AI", "AI16Z": "AI", "FIL": "AI",
+ "DOGE": "Meme", "kPEPE": "Meme", "kBONK": "Meme", "kSHIB": "Meme", "WIF": "Meme", "TRUMP": "Meme", "FARTCOIN": "Meme", "PURR": "Meme", "POPCAT": "Meme", "PENGU": "Meme", "USELESS": "Meme", "CASHCAT": "Meme", "SPX": "Meme", "MOODENG": "Meme",
+ "ZEC": "Privacy", "XMR": "Privacy", "DASH": "Privacy",
+ "PAXG": "Exclude"
+}
