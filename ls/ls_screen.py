@@ -174,9 +174,11 @@ def main():
     breadth = sum(r["px"] > r["ema50"] for r in alts) / max(len(alts), 1)
     b_up, b_up20 = btc["px"] > btc["ema50"], btc["px"] > btc["ema20"]
     regime = "risk-on" if b_up and breadth >= 0.55 else "risk-off" if not b_up and breadth <= 0.45 else "mixed"
-    lean = {"risk-on": "Longs at full size, shorts only inside pairs",
-            "risk-off": "Shorts at full size, longs only inside pairs",
-            "mixed": "Pairs first; outright trades at half size"}[regime]
+    # Sizing from the backtest (Jun 2023 - Dec 2026, see ls/backtest): shorting the weakest alts only had an
+    # edge in mixed markets; in risk-off it did no better than random; outright longs lost money.
+    lean = {"risk-on": "No outright trades: longs lost in the backtest and shorts fight the trend. Pairs only",
+            "risk-off": "Half-size shorts as a market bet: the ranking did no better than random here. No pairs",
+            "mixed": "Full-size shorts: the one regime where the ranking had a real edge. Pairs allowed"}[regime]
 
     fund = fundamentals()
     cache_p = os.path.join(a.data, "fundamentals_cache.json")
@@ -194,16 +196,20 @@ def main():
 
     def plan(r, side):
         stop_d = STOP_ATR * r["atr_pct"]
-        mult = 1.0 if (side == "long") == (regime == "risk-on") else 0.5 if regime == "mixed" else 0.5
-        if (side == "long" and regime == "risk-off") or (side == "short" and regime == "risk-on"):
-            mult = 0.0  # against the regime: pairs only
-        notional_pct = a.risk / stop_d if stop_d else 0     # % of equity in notional for a.risk% risk
+        if side == "long":
+            mult, note = 0.0, "not traded outright: longs lost in the backtest"
+        elif regime == "mixed":
+            mult, note = 1.0, "full size"
+        elif regime == "risk-off":
+            mult, note = 0.5, "half size, market bet"
+        else:
+            mult, note = 0.0, "no outright shorts in risk-on"
         sgn = 1 if side == "long" else -1
         return {"coin": r["coin"], "side": side, "entry": r["px"],
                 "stop": round(r["px"] * (1 - sgn * stop_d), 8),
                 "target": round(r["px"] * (1 + sgn * stop_d * TARGET_R), 8),
-                "stop_pct": round(100 * stop_d, 1), "notional_pct": round(notional_pct * mult, 1),
-                "size_note": "pairs only, against the regime" if mult == 0 else ("half size" if mult < 1 else "full size")}
+                "stop_pct": round(100 * stop_d, 1), "size_mult": mult,
+                "notional_pct": round(a.risk / stop_d * mult, 1) if stop_d else 0, "size_note": note}
 
     longs = sorted(alts, key=lambda r: -r["long_score"])[:5]
     shorts = sorted(alts, key=lambda r: -r["short_score"])[:5]
@@ -223,7 +229,7 @@ def main():
                           "long_entry": lo["px"], "short_entry": sh["px"],
                           "stop_pct": round(100 * STOP_ATR * math.sqrt(lo["atr_pct"] ** 2 + sh["atr_pct"] ** 2) * 0.7, 1)})
     pairs.sort(key=lambda p: -p["gap"])
-    pairs = pairs[:4]
+    pairs = pairs[:4] if regime != "risk-off" else []   # strong-minus-weak lost ~2% a week in risk-off
 
     clean = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if not k.startswith("_")} for r in rows]
     snap = {"date": today, "ts": int(now), "regime": regime, "lean": lean, "breadth": round(breadth, 2),
@@ -238,7 +244,8 @@ def main():
     book = [json.loads(l) for l in open(bpath)] if os.path.exists(bpath) else []
     if not any(b["date"] == today for b in book):
         for p in snap["longs"] + snap["shorts"]:
-            book.append({"date": today, "ts": int(now), "kind": "single", **p, "status": "open"})
+            if p["size_mult"] > 0:              # the book tests the rules: only trades the desk would take
+                book.append({"date": today, "ts": int(now), "kind": "single", **p, "status": "open"})
         for p in pairs:
             book.append({"date": today, "ts": int(now), "kind": "pair", "coin": f"{p['long']}/{p['short']}", "side": "pair",
                          "long": p["long"], "short": p["short"], "long_entry": p["long_entry"],

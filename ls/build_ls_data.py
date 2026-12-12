@@ -12,6 +12,7 @@ def main(root="."):
     notes = load(f"{root}/data/ls/notes/latest.json", {})
     book = [json.loads(l) for l in open(f"{root}/data/ls/book.jsonl")] if os.path.exists(f"{root}/data/ls/book.jsonl") else []
     k4 = load(f"{root}/data/k4rl/latest.json", {})
+    bt = load(f"{root}/ls/backtest/results_latest.json", {})
     ch = [json.loads(l) for l in open(f"{root}/data/k4rl/changes.jsonl")] if os.path.exists(f"{root}/data/k4rl/changes.jsonl") else []
 
     def stats(rows):
@@ -30,7 +31,7 @@ def main(root="."):
     ours = {p["coin"]: "short" for p in scr.get("shorts", [])} | {p["coin"]: "long" for p in scr.get("longs", [])}
     overlap = [{"coin": c, "ours": s, "his": pos[c]["side"]} for c, s in ours.items() if c in pos]
 
-    out = {"built": int(time.time()), "screen": scr, "notes": notes, "scorecard": card,
+    out = {"built": int(time.time()), "screen": scr, "notes": notes, "scorecard": card, "backtest": bt,
            "book_recent": sorted(book, key=lambda b: -b["ts"])[:40],
            "k4rl": {"ts": k4.get("ts"), "address": k4.get("address"), "equity": k4.get("equity"),
                     "positions": sorted(pos.values(), key=lambda p: -p["value"]),

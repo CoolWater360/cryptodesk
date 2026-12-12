@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L/S desk</title>
-<meta name="claude:search" content="A daily long/short desk for established altcoin perpetuals on Hyperliquid. It shows the market regime, ranked long and short candidates with entry, stop, target and position size, sector pair trades, research notes on each pick, a paper book that scores every past pick, and a reference trader's live positions. Black, white and concrete grey with one yellow highlight, like a trading desk sheet.">
+<meta name="claude:search" content="A daily long/short desk for established altcoin perpetuals on Hyperliquid. It shows the market regime, ranked long and short candidates with entry, stop, target and position size, sector pair trades, research notes on each pick, a paper book that scores every past pick, a backtest of the screen over several years, and a reference trader's live positions. Black, white and concrete grey with one yellow highlight, like a trading desk sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -66,12 +66,12 @@ header h1{font-size:clamp(30px,5vw,50px);max-width:22ch}
 </style>
 <section class="sec"><div class="w">
   <h2 id="shH">Shorts</h2>
-  <p class="lede mute">Weakest against BTC over 7 and 30 days, in a downtrend, not yet crowded on the short side. Stop is twice the average daily range, target twice the risk.</p>
+  <p class="lede mute">Weakest against BTC over 7 and 30 days, in a downtrend, not yet crowded on the short side. Stop is twice the average daily range, target twice the risk. Size follows the backtest: full in a mixed market, half in risk-off, none in risk-on.</p>
   <div class="cards" id="shorts"></div>
 </div></section>
 <section class="sec"><div class="w">
   <h2 id="loH">Longs</h2>
-  <p class="lede mute">Strongest against BTC, trend up or turning, funding not overheated.</p>
+  <p class="lede mute">Strongest against BTC, trend up or turning, funding not overheated. A watch list and the long legs of pairs: outright longs lost money in the backtest, so the desk does not size them.</p>
   <div class="cards" id="longs"></div>
 </div></section>
 
@@ -82,7 +82,7 @@ header h1{font-size:clamp(30px,5vw,50px);max-width:22ch}
 </style>
 <section class="sec"><div class="w">
   <h2>Pair trades</h2>
-  <p class="lede mute">Long the strongest and short the weakest in the same sector, sized by beta so a BTC move mostly cancels out. These work in any regime.</p>
+  <p class="lede mute">Long the strongest and short the weakest in the same sector, sized by beta so a BTC move mostly cancels out. In the backtest this spread earned about 2% a week in risk-on and mixed markets and lost about 2% a week in risk-off, so the desk offers no pairs in risk-off.</p>
   <div class="pairs" id="pairs"></div>
 </div></section>
 
@@ -114,11 +114,21 @@ header h1{font-size:clamp(30px,5vw,50px);max-width:22ch}
 </style>
 <section class="sec"><div class="w">
   <h2>Paper book</h2>
-  <p class="lede mute">Every day's picks are logged at the price shown and settled when the stop or target is hit first, or marked after 14 days. R is a multiple of the risk taken: +2R is a target hit, −1R a stop. Same-day ties count as stops.</p>
+  <p class="lede mute">Every trade the rules allow is logged at the price shown and settled when the stop or target is hit first, or marked after 14 days. R is a multiple of the risk taken: +2R is a target hit, −1R a stop. Same-day ties count as stops.</p>
   <div class="two">
     <div class="bars" id="card"></div>
     <div><table class="stack"><thead><tr><th>Date</th><th>Pick</th><th>Side</th><th class="n">Result</th></tr></thead><tbody id="bookrows"></tbody></table></div>
   </div>
+</div></section>
+
+<style>
+.bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.bt h3{font-size:20px;margin-bottom:8px}
+</style>
+<section class="sec"><div class="w">
+  <h2>Backtest</h2>
+  <p class="lede mute" id="btlede">The same screen replayed day by day over Hyperliquid's history, delisted coins included, with the same stops, targets and fees, against 100 runs of random picks under the same rules. Re-run on the 1st of each month.</p>
+  <div class="bt" id="bt"></div>
 </div></section>
 
 <section class="sec"><div class="w">
@@ -159,8 +169,9 @@ function tags(c,side){
   return t.map(x=>`<span>${esc(x)}</span>`).join('');
 }
 function size(p){
-  if(p.size_note==='pairs only, against the regime')return 'Pairs only today';
-  const half=p.size_note==='half size'?0.5:1;
+  const m=p.size_mult!=null?p.size_mult:(p.size_note==='half size'?0.5:p.size_note==='full size'?1:0);
+  if(!m)return 'Not traded outright today';
+  const half=m;
   const notional=st.eq*(st.rk/100)/(p.stop_pct/100)*half;
   return `${usd(notional)} position, ${usd(st.eq*st.rk/100*half)} at risk`;
 }
@@ -193,7 +204,7 @@ function render(){
   $('#pairs').innerHTML=s.pairs.length?s.pairs.map(p=>{
     const n=st.eq*(st.rk/100)/(p.stop_pct/100);
     return `<div class="pair"><div class="mute">${esc(p.sector)}</div><h3>Long ${esc(p.long)} / short ${esc(p.short)}</h3>
-    <p>${esc(usd(n))} long ${esc(p.long)} against ${esc(usd(n*p.hedge_ratio))} short ${esc(p.short)} (hedge ratio ${esc(p.hedge_ratio)}). Close the pair if the spread moves ${esc(p.stop_pct)}% against you.</p>${noteFor(p.long+'/'+p.short)}</div>`}).join(''):'<p class="mute" style="padding:16px">No sector shows a wide enough gap today.</p>';
+    <p>${esc(usd(n))} long ${esc(p.long)} against ${esc(usd(n*p.hedge_ratio))} short ${esc(p.short)} (hedge ratio ${esc(p.hedge_ratio)}). Close the pair if the spread moves ${esc(p.stop_pct)}% against you.</p>${noteFor(p.long+'/'+p.short)}</div>`}).join(''):`<p class="mute" style="padding:16px">${s.regime==='risk-off'?'No pairs in risk-off: the strong-minus-weak spread lost money in this regime in the backtest.':'No sector shows a wide enough gap today.'}</p>`;
 }
 function renderStatic(){
   const s=D.screen,b=s.btc;
@@ -201,8 +212,8 @@ function renderStatic(){
   $('#title').textContent=`${R}: ${s.regime==='risk-off'?'lean short':s.regime==='risk-on'?'lean long':'trade pairs'}, ${s.shorts[0]&&s.regime!=='risk-on'?s.shorts[0].coin+' leads the shorts':s.longs[0]?s.longs[0].coin+' leads the longs':''}`;
   $('#lean').textContent=s.lean+'. Screen from '+new Date(s.ts*1e3).toLocaleString()+'.';
   $('#figs').innerHTML=[['BTC',px(b.px),'y'],['BTC 30 days',pct(b.r30)],['BTC 7 days',pct(b.r7)],['BTC vs 50-day avg',b.above_ema50?'above':'below'],['Alts above 50-day avg',Math.round(s.breadth*100)+'%'],['Coins screened',s.coins.length]].map(([l,v,c])=>`<div class="${c||''}"><b>${esc(v)}</b><span class="mute">${esc(l)}</span></div>`).join('');
-  $('#shH').textContent=s.regime==='risk-on'?'Shorts (pairs only today)':'Shorts';
-  $('#loH').textContent=s.regime==='risk-off'?'Longs (pairs only today)':'Longs';
+  $('#shH').textContent=s.regime==='risk-on'?'Shorts (not traded in risk-on)':s.regime==='risk-off'?'Shorts (half size, market bet)':'Shorts (full size)';
+  $('#loH').textContent='Longs (watch list)';
   const m=(D.notes&&D.notes.market)||'';
   $('#context').innerHTML=m?`<p>${esc(m)}</p>${(D.notes.market_sources||[]).filter(u=>/^https:\/\//.test(u)).slice(0,4).map(u=>`<a href="${esc(u)}">${esc(new URL(u).hostname.replace('www.',''))}</a>`).join(' · ')}`:'<p class="mute">Research notes are written each morning by the daily run.</p>';
   // k4rl
@@ -220,9 +231,20 @@ function renderStatic(){
   $('#uni').innerHTML=[...s.coins].sort((a,b)=>b.long_score-a.long_score).map(k=>`<tr><td>${esc(k.coin)}</td><td>${esc(k.sector)}</td><td class="n">${esc(pct(k.rs7))}</td><td class="n">${esc(pct(k.rs30))}</td><td>${k.trend===1?'up':k.trend===-1?'down':'flat'}</td><td class="n">${esc(k.funding_ann)}%</td><td class="n">${k.mcap_to_rev==null?'–':esc(k.mcap_to_rev)+'x'}</td><td class="n">${k.fdv_mcap==null?'–':esc(k.fdv_mcap)+'x'}</td><td class="n">${esc(k.long_score)}</td><td class="n">${esc(k.short_score)}</td></tr>`).join('');
   $('#built').textContent='Built '+ago(D.built)+'. k4rl book read '+(k.ts?ago(k.ts):'never')+'.';
 }
+function renderBT(){
+  const b=D.backtest;if(!b||!b.desk){$('#bt').innerHTML='<p class="mute">No backtest yet.</p>';return}
+  const r=x=>x&&x.n?`${x.avg_r>0?'+':''}${x.avg_r.toFixed(2)}R a trade, ${x.n} trades, won ${Math.round(x.win*100)}%`:'–';
+  const rows=(t,list)=>`<div><h3>${esc(t)}</h3>${list.map(([l,v])=>`<p style="margin:4px 0"><b>${esc(l)}</b><br><span class="mute">${esc(v)}</span></p>`).join('')}</div>`;
+  const f=b.fwd7||{},rnd=b.random||{};
+  $('#btlede').textContent=`The same screen replayed day by day from ${b.period?b.period[0]:''} to ${b.period?b.period[1]:''}, delisted coins included, with the same stops, targets and fees, against ${rnd.runs||100} runs of random picks under the same rules. Last run ${b.run_at||''}; re-run on the 1st of each month.`;
+  $('#bt').innerHTML=
+    rows('By side',[['All trades',r(b.desk.all)],['Shorts',r(b.desk.short)],['Longs',r(b.desk.long)],['Better than random picks',(rnd.desk_percentile_all??'–')+'% of runs overall, '+(rnd.desk_percentile_short??'–')+'% for shorts']])+
+    rows('Shorts by regime',[['Mixed (full size)',r((b.by_regime_side||{})['mixed_short'])],['Risk-off (half size)',r((b.by_regime_side||{})['risk-off_short'])],['Longs in risk-on',r((b.by_regime_side||{})['risk-on_long'])]])+
+    rows('Strongest minus weakest, next 7 days',[['Risk-on',(f['risk-on_ls']?f['risk-on_ls'].mean_pct:'–')+'% a week'],['Mixed',(f.mixed_ls?f.mixed_ls.mean_pct:'–')+'% a week'],['Risk-off',(f['risk-off_ls']?f['risk-off_ls'].mean_pct:'–')+'% a week'],['What it means','The ranking works when the market is not falling hard; in risk-off the laggards bounce and the leaders catch down.']]);
+}
 function save(){st.eq=Math.max(0,+$('#eq').value||0);st.rk=Math.min(5,Math.max(0.1,+$('#rk').value||0.5));try{localStorage.setItem('lsdesk',JSON.stringify(st))}catch(e){}if(D)render()}
 $('#eq').addEventListener('input',save);$('#rk').addEventListener('input',save);
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;renderStatic();render()}).catch(()=>{$('#title').textContent='Could not load the screen data'});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;renderStatic();render();renderBT()}).catch(()=>{$('#title').textContent='Could not load the screen data'});
 }
 </script>
 </body>

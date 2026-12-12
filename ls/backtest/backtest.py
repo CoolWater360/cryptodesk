@@ -13,7 +13,7 @@ import json, glob, os, random, statistics, sys, time, math
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SECT = json.load(open("/home/claude/cdrepo/ls/sectors.json"))
+SECT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sectors.json")))
 FEE = 0.001                 # per side: Hyperliquid taker ~0.045% + FOMO 0.05%
 STOP_ATR, TGT_R, MAX_D = 2.0, 2.0, 14
 MIN_VOL7, MIN_HIST = 2e6, 40
@@ -211,6 +211,8 @@ if __name__ == "__main__":
                    "short": stats([t for t in trades if t["side"] == "short"]),
                    "by_regime": {g: stats([t for t in trades if t["regime"] == g]) for g in ("risk-on", "mixed", "risk-off")},
                    "by_year": {y: stats([t for t in trades if time.gmtime(t["day"] * 86400).tm_year == y]) for y in (2023, 2024, 2025, 2026)}}
+    out["by_regime_side"] = {f"{g}_{sd}": stats([t for t in trades if t["regime"] == g and t["side"] == sd])
+                             for g in ("risk-on", "mixed", "risk-off") for sd in ("long", "short")}
     out["no_regime_filter"] = {"long": stats([t for t in trades_all if t["side"] == "long"]),
                                "short": stats([t for t in trades_all if t["side"] == "short"])}
     # random baseline: same days, same regime rules, same number of picks
@@ -236,6 +238,7 @@ if __name__ == "__main__":
             regimes[s["regime"]] += 1
     out["regime_days"] = dict(regimes)
     out["period"] = [time.strftime("%Y-%m-%d", time.gmtime(start * 86400)), time.strftime("%Y-%m-%d", time.gmtime(days[-1] * 86400))]
-    json.dump({"summary": out, "trades": trades}, open(os.path.join(HERE, "results.json"), "w"))
+    out["run_at"] = time.strftime("%Y-%m-%d")
+    json.dump(out, open(os.path.join(HERE, "results_latest.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
     print(f"done in {time.time()-t0:.0f}s")

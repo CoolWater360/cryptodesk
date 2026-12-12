@@ -1,4 +1,7 @@
 import json, os, time, urllib.request, urllib.error
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.makedirs("candles", exist_ok=True)
+REFRESH = True   # re-download every coin so the latest days are included
 INFO="https://api.hyperliquid.xyz/info"
 def post(b):
     for i in range(6):
@@ -17,7 +20,7 @@ start=int(time.mktime((2023,1,1,0,0,0,0,0,0))*1000)
 got=0; empty=[]
 for name,dl in coins:
     f=f"candles/{name}.json"
-    if os.path.exists(f): got+=1; continue
+    if os.path.exists(f) and not REFRESH: got+=1; continue
     c=post({"type":"candleSnapshot","req":{"coin":name,"interval":"1d","startTime":start,"endTime":int(time.time()*1000)}}) or []
     json.dump([[x['t']//1000,float(x['o']),float(x['h']),float(x['l']),float(x['c']),float(x['v'])] for x in c],open(f,'w'))
     if not c: empty.append(name)

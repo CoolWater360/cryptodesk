@@ -1,0 +1,30 @@
+name: backtest
+on:
+  schedule:
+    - cron: "41 3 1 * *"   # 1st of each month, 03:41 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download history and replay the screen
+        run: |
+          python3 ls/backtest/fetch.py
+          python3 ls/backtest/backtest.py 100
+          cp ls/backtest/results_latest.json "ls/backtest/results_$(date -u +%F).json"
+          python3 ls/build_ls_data.py
+          git add ls/backtest/results_*.json ls_dashboard/data.json
+          git -c user.name="cryptodesk bot" -c user.email="bot@cryptodesk.local" commit -qm "monthly backtest $(date -u +%F)" || echo "nothing to commit"
+          git pull --rebase origin main && git push origin main

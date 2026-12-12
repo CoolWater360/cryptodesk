@@ -222,5 +222,69 @@
  "period": [
   "2023-05-31",
   "2026-12-11"
- ]
+ ],
+ "by_regime_side": {
+  "risk-on_long": {
+   "n": 666,
+   "win": 0.375,
+   "avg_r": 0.004,
+   "total_r": 2.9,
+   "pf": 1.01,
+   "ret_pct": 1.5,
+   "max_dd_pct": -30.4,
+   "exits": {
+    "target": 157,
+    "stop": 325,
+    "time": 184
+   }
+  },
+  "risk-on_short": {
+   "n": 0
+  },
+  "mixed_long": {
+   "n": 309,
+   "win": 0.353,
+   "avg_r": -0.12,
+   "total_r": -37.0,
+   "pf": 0.78,
+   "ret_pct": -9.3,
+   "max_dd_pct": -11.8,
+   "exits": {
+    "target": 49,
+    "stop": 138,
+    "time": 122
+   }
+  },
+  "mixed_short": {
+   "n": 316,
+   "win": 0.585,
+   "avg_r": 0.237,
+   "total_r": 74.9,
+   "pf": 1.73,
+   "ret_pct": 37.4,
+   "max_dd_pct": -10.5,
+   "exits": {
+    "target": 46,
+    "stop": 93,
+    "time": 177
+   }
+  },
+  "risk-off_long": {
+   "n": 0
+  },
+  "risk-off_short": {
+   "n": 528,
+   "win": 0.523,
+   "avg_r": 0.048,
+   "total_r": 25.6,
+   "pf": 1.14,
+   "ret_pct": 12.8,
+   "max_dd_pct": -21.5,
+   "exits": {
+    "target": 32,
+    "stop": 150,
+    "time": 346
+   }
+  }
+ }
 }
