@@ -1,7 +1,7 @@
 name: collect
 on:
   schedule:
-    - cron: "*/15 * * * *"   # GitHub may start runs a few minutes late
+    - cron: "7,22,37,52 * * * *"   # off the busy :00/:15 marks; GitHub may still start runs late
   workflow_dispatch: {}
 permissions:
   contents: write
