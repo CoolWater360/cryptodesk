@@ -14,4 +14,9 @@ timeout 120 python3 ls/k4rl.py --data data/k4rl || echo "k4rl step failed"
 git add data dashboard/data.json ls_dashboard/data.json
 git -c user.name="cryptodesk bot" -c user.email="bot@cryptodesk.local" \
     commit --quiet -m "run $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
-git -c push.negotiate=true push --quiet origin main
+# another commit may have landed while we ran: rebase onto it (our data wins on conflicts) and retry
+for i in 1 2 3; do
+  git pull --quiet --rebase -X theirs origin main && git -c push.negotiate=true push --quiet origin main && exit 0
+  sleep 5
+done
+echo "push failed after 3 tries" >&2; exit 1
