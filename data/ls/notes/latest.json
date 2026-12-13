@@ -1,14 +1,63 @@
 {
- "date": "2026-12-12",
- "market": "Bitcoin is in the deepest part of a bear market that began after its October 2025 peak near $126k. The latest leg came on 2-5 December: a US intelligence advisory on post-quantum cryptography set off the biggest one-day drop since FTX, a record night of liquidations, and a low near $41k on 4 December. Price has since bounced about 17% to the high $40ks but sits below the average holder cost basis of roughly $53k, and heavy liquidation levels sit above, between $50k and $62k. Rate-hike worries around the Fed are the other weight. In this tape, bounces in alts have been sold, which is why the screen leans short.",
- "market_sources": ["https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/", "https://cryptobriefing.com/bitcoin-holders-16-billion-loss-quantum/", "https://forklog.com/en/bitcoin-rebounds-nearly-17-from-local-low-after-record-capitulation/", "https://mudrex.com/learn/coin-of-the-week-bitcoin/"],
+ "date": "2026-12-13",
+ "market": "Bitcoin trades near $48.6k, down about 29% over 30 days and below its 20- and 50-day averages; only 3% of the screen's coins are in uptrends. The leg down came on 3-6 December, when fears that AI could break current encryption drove BTC to about $40.8k, its lowest since January 2024, before a joint OpenAI/Anthropic statement on 5 December eased the panic. On 9 December the Fed raised rates 25bp to 4.00-4.25%, unanimously, with most officials projecting two to three more hikes in 2027; BTC fell about 3% to $49.4k. November CPI on 10 December was mixed (headline -0.1% m/m, 3.7% y/y; core 2.9% y/y), BTC slipped back under $48k, and a January hike stays in play. Spot ETFs took in about $809M over three days that week after $6.2B of outflows in November. Analysts flag $48k as support with $38.8k below it, and $49-50k then $52-55k as resistance; a hold above $59k is the bar for calling a bottom.",
+ "market_sources": [
+  "https://www.theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-for-cuts-452807",
+  "https://cryptobriefing.com/inflation-effect-on-bitcoin/",
+  "https://cryptoticker.io/en/crypto-market-december-7-2026/",
+  "https://coincentral.com/bitcoin-btc-price-fights-back-to-48700-as-whales-buy-the-dip-before-fed-verdict/",
+  "https://www.khaleejtimes.com/business/bitcoin-steadies-above-near-3-year-low-but-worries-over-ai-risks-persist"
+ ],
  "coins": {
-  "MON": {"verdict": "Supports the short.", "note": "Monad's one-year cliff on 24 November released about 16.6B MON, more than the whole circulating supply before it, and the price made new lows. The next scheduled release is 24 December, with team tokens vesting weekly in between. Risk to the short: Category Labs authorised up to $80M of buybacks through 31 December, and none have been disclosed yet, so a sudden bid is possible before year end.", "sources": ["https://altcoinbuzz.io/monad-s-16-6b-mon-unlock-lands-today-why-is-mon-falling", "https://coinstats.app/news/ed78d1f0309c04d2346cd905a141d2586de66ba4397b0f53e417bba0a2fdc8d5_Monad-Unlocks-1661B-MON-Tokens-as-Price-Hits-Record-Low", "https://www.coinglass.com/currencies/MON/vesting"]},
-  "ZRO": {"verdict": "Supports the short.", "note": "LayerZero keeps releasing about 25.7M ZRO on the 20th of each month to contributors and strategic partners; the next one is 20 December, roughly 2.6% of total supply. Insiders hold the largest share of the allocation. Watch for any lift from the launch of its own Zero chain.", "sources": ["https://www.coinglass.com/currencies/ZRO/vesting", "https://defillama.com/unlocks/layerzero", "https://coindcx.com/blog/?p=83822"]},
-  "ONDO": {"verdict": "Supports the short, on a longer clock.", "note": "A cliff of 1.71B ONDO, about a third of today's float, unlocks on 17 January for ecosystem, protocol development and private-sale holders. The token earns very little protocol revenue for its size. k4rl is short it too. Counterpoint: after the large January 2025 unlock the price later rallied hard, and Ondo is launching its own perps product.", "sources": ["https://defillama.com/unlocks/ondo-finance", "https://www.mexc.com/tr-CT/news/1126071"]},
-  "AAVE": {"verdict": "Supports the long leg of the pair.", "note": "Aave absorbed the 4-5 December crash with a record wave of liquidations and close to zero bad debt, a real stress test passed. It trades at about 6x a year of protocol revenue after falling about 40% since early November. The open issue is a frozen tBTC reserve of around $120M.", "sources": ["https://coinstats.app/news/07a8240404d87c07cf6aef31df1181f66a0630b206e7a0a243318b4bcd525c09_Aave-Cleared-399-Million-of-Liquidations-Without-Bad-Debt-Stablecoin-Collateral-Still-Has-Zero-LTV/", "https://crypto.com/coins-ai/aave/latest-news"]},
-  "ALGO": {"verdict": "Weak case.", "note": "Its score comes from a strong 30 days that is already fading: down about a third against BTC over the past week. No fresh catalyst turned up in the news, and k4rl holds it as a short. In a risk-off market it belongs only inside a pair, if at all.", "sources": []},
-  "ALGO/MON": {"verdict": "Use with care.", "note": "ALGO's beta to BTC is close to zero or negative over 60 days, so the hedge ratio is set to 1 and the pair is mostly a bet on MON's supply problem. Shorting MON alone captures most of the idea.", "sources": []},
-  "AAVE/ZRO": {"verdict": "The cleanest idea today.", "note": "Same sector, opposite stories: a protocol that just proved itself in a crash and trades cheaply on revenue, against a token with a monthly unlock eight days away.", "sources": []}
+  "MON": {
+   "verdict": "Supports the short.",
+   "note": "MON is down about 58% in 30 days after the 24 November cliff released about 16.6B tokens, more than the float before it. DefiLlama shows the next cliff on 24 December: about 493M MON for investors and treasury, roughly 1.9% of float, with team tokens also vesting weekly (about 104M a week by one estimate). Risk: after the November unlock MON bounced 17% in a day, and in August nearly all early investors turned down a Foundation offer to sell early, so insiders are not obviously dumping. The stop is 30% away.",
+   "sources": [
+    "https://defillama.com/protocol/unlocks/monad",
+    "https://www.kucoin.com/blog/bd-monad-mon-price-plunges-25-after-massive-16-61-billion-token-unlock-in-november-2026",
+    "https://www.coingabbar.com/en/crypto-currency-news/monad-liquidity-program-60m-buyback-investors"
+   ]
+  },
+  "ZRO": {
+   "verdict": "Supports the short.",
+   "note": "ZRO is down about 58% in 30 days, and DefiLlama shows 23.6M ZRO (3.6% of float) unlocking on 20 December for core contributors and strategic partners. Its 30-day revenue of about $134k is tiny against a $433M market cap. Risk: on 5 December LayerZero moved its post-quantum upgrade plan forward, with the first hard fork due 18 December, and in a market scared of broken encryption that could draw a bid; a past monthly unlock in January was absorbed with a rally.",
+   "sources": [
+    "https://defillama.com/unlocks/layerzero",
+    "https://www.aicoin.com/en/article/561125",
+    "https://coinmarketcap.com/cmc-ai/layerzero/latest-updates/"
+   ]
+  },
+  "ONDO": {
+   "verdict": "Supports the short.",
+   "note": "A cliff of about 1.71B ONDO for ecosystem growth, protocol development and private-sale holders unlocks on 17 January 2027; DefiLlama puts it near 35% of float, about $371M at today's price. The token keeps very little of what the protocol earns: about $22k of revenue in 30 days against $8.6M of fees. Searches turned up no Ondo news from the past 7 days. Risk: the unlock is five weeks away, so a crowded short could get squeezed before then, and funding is near zero, so shorts aren't being paid to wait.",
+   "sources": [
+    "https://defillama.com/unlocks/ondo-finance"
+   ]
+  },
+  "VVV": {
+   "verdict": "Weak case.",
+   "note": "VVV is the one name in an uptrend (up about 26% in 30 days), and on 9 December Venice announced plans to halve yearly emissions from 2M to 1M VVV in steps on 5 January, 5 February and 5 March 2027. Against it: on 26 November a researcher reported that 14 of 18 of its 'private' image models sent requests to outside providers, and the token fell about 15% that day; a wallet possibly linked to the founder moved about 81k VVV to Coinbase. Price has drifted from about $24.7 on 7 December to $22-24 since. The desk does not trade longs outright in this regime.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
+    "https://pro.edgex.exchange/news/article/venice-token-vvv-price-privacy-allegations"
+   ]
+  },
+  "PONS": {
+   "verdict": "Weak case.",
+   "note": "PONS is up about 59% in 7 days, but that's a bounce inside a deep drawdown: it peaked near $0.52 in late August and was near $0.30 in late October, and now trades around $0.15. It is the token of a Robinhood Chain launchpad that says 80% of its fees go to buying back and burning PONS, a rule it can still change. Searches found no news from the past 7 days to explain the jump. Risk: a $99M token with a beta to BTC of 2.4 and thin liquidity can give back a bounce like this fast.",
+   "sources": [
+    "https://www.kucoin.com/blog/pons-token-robinhood-chain-pump-fun-rival",
+    "https://id.tradingview.com/news/coinpedia:3d20c6f16094b:0-pons-price-surges-1-300-in-a-month-is-robinhood-chain-growth-enough-to-push-the-rally-higher/",
+    "https://ambcrypto.com/?p=644913"
+   ]
+  },
+  "LTC": {
+   "verdict": "Weak case.",
+   "note": "LTC jumped about 13% to around $40 on 11 December while the majors fell. About $1.19M of the $1.32M liquidated that day were shorts, and no clear catalyst was reported. Background items: Hashdex added LTC to its Nasdaq crypto index ETF from 1 December, and Coinbase starts an LTC wallet migration on 14 December, an operational change. Risk: a squeeze with no catalyst often fades, $40.6 is the near-term ceiling, and price is still below its 50-day average near $44.7.",
+   "sources": [
+    "https://cryptoticker.io/en/litecoin-rally-crypto-news-13-percent",
+    "https://crypto-economy.com/litecoin-bulls-take-control-ltc-rally-triggers-1-19m-in-short-liquidations/"
+   ]
+  }
  }
 }
