@@ -1,42 +1,49 @@
 {
- "built": 1797258145,
+ "built": 1797261698,
  "winners_used": 8,
  "min_hits": 3,
  "seeds": [],
  "repeat_launch_block": [
   [
+   "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
+   [
+    "ZOGE",
+    "CALYPSO"
+   ]
+  ],
+  [
    "4XYMGFndHMUSD7wUb4upytSNNsEmNjrjxUXyErLdbBSU",
    [
-    "BEAT",
-    "TWO"
+    "TWO",
+    "BEAT"
    ]
   ],
   [
    "53JGzWmneUivUP7odawk47sXgozLvVKj4Fs27B2wL3k2",
    [
-    "BEAT",
-    "TWO"
+    "TWO",
+    "BEAT"
    ]
   ],
   [
    "5cxJRGr4r5m6rqr2omQupxDWgLGGEMnWHvdzZqXEkVDh",
    [
-    "BEAT",
-    "TWO"
+    "TWO",
+    "BEAT"
    ]
   ],
   [
    "93mWo3sK5rFWLdtez5jvDJGP9P7kjfvPPDo4oGnFNqVA",
    [
-    "BEAT",
-    "TWO"
+    "TWO",
+    "BEAT"
    ]
   ],
   [
    "DF4qVoMnNv5r64hfcGM6XiLku98QDLdFQf82UokGDV4T",
    [
-    "BEAT",
-    "TWO"
+    "TWO",
+    "BEAT"
    ]
   ],
   [
@@ -44,13 +51,6 @@
    [
     "OPCAT",
     "CALYPSO"
-   ]
-  ],
-  [
-   "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
-   [
-    "CALYPSO",
-    "ZOGE"
    ]
   ]
  ]
