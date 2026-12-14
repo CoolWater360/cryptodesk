@@ -1,3 +1,6 @@
 {"ts": 1797168145, "coin": "DOT", "event": "opened short", "value": 9959, "lev": 3}
 {"ts": 1797168145, "coin": "ETH", "event": "closed short", "value": 315141, "lev": 3}
 {"ts": 1797171744, "coin": "ETH", "event": "opened long", "value": 1513517, "lev": 3}
+{"ts": 1797243719, "coin": "ETH", "event": "cut long", "value": 784014, "lev": 3, "change_pct": -43}
+{"ts": 1797243719, "coin": "TRUMP", "event": "added to short", "value": 36560, "lev": 3, "change_pct": 38}
+{"ts": 1797243719, "coin": "xyz:RBLX", "event": "added to long", "value": 51431, "lev": 3, "change_pct": 41}
