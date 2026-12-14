@@ -8,3 +8,4 @@
 {"ts": 1797250944, "coin": "ETH", "event": "closed long", "value": 782667, "lev": 3}
 {"ts": 1797261698, "coin": "HYPE", "event": "added to long", "value": 100793, "lev": 3, "change_pct": 291}
 {"ts": 1797261698, "coin": "ZEC", "event": "opened short", "value": 101084, "lev": 3}
+{"ts": 1797265318, "coin": "xyz:RBLX", "event": "cut long", "value": 30177, "lev": 3, "change_pct": -39}
