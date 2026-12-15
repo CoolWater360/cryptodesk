@@ -1,9 +1,29 @@
 {
- "built": 1797366112,
- "winners_used": 9,
+ "built": 1797369733,
+ "winners_used": 10,
  "min_hits": 3,
- "seeds": [],
+ "seeds": [
+  {
+   "wallet": "kEFiAX3jo5NmemysQov342TZ9mGh6yp92GDRjhA8XDf",
+   "winners": 3,
+   "symbols": [
+    "DMR",
+    "TWO",
+    "OPCAT"
+   ],
+   "median_delay_min": 61.8,
+   "median_sol": 1.62,
+   "also_launch_block": 0
+  }
+ ],
  "repeat_launch_block": [
+  [
+   "AkddJqWNdWyiedjx3aoPFsq221HZpbHK99bUvVVhBMCx",
+   [
+    "DMR",
+    "BEAT"
+   ]
+  ],
   [
    "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
    [
