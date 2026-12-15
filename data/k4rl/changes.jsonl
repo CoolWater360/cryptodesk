@@ -15,3 +15,4 @@
 {"ts": 1797283355, "coin": "io:PRL", "event": "added to short", "value": 50194, "lev": 3, "change_pct": 43}
 {"ts": 1797283355, "coin": "xyz:RBLX", "event": "closed long", "value": 29484, "lev": 3}
 {"ts": 1797297739, "coin": "HYPE", "event": "cut long", "value": 20404, "lev": 3, "change_pct": -79}
+{"ts": 1797322925, "coin": "xyz:LLY", "event": "opened short", "value": 9996, "lev": 3}
