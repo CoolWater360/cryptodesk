@@ -1,59 +1,68 @@
 {
- "date": "2026-12-14",
- "market": "Bitcoin trades near $47.3k, down about 26% in 30 days and below its 20-day (about $52.0k) and 50-day (about $60.8k) averages; only 6% of the screen's coins are in uptrends. The slide started after a 2 December US government statement that frontier AI models had solved math problems with implications for cryptography; BTC broke $50k on 4 December and hit about $40.8k on 5 December. It bounced back above $51k on 9 December after about $632M of spot ETF inflows on 7-8 December, but failed there and was $46.7k by 11 December. CryptoQuant put the realized price, the network's average cost basis, near $51.6k on 8 December, so that level now sits overhead as resistance, with the $40.8k low as the support to watch. This week brings US PPI (15 December) and retail sales (16 December), expected rate hikes from the ECB and Bank of England (17 December) and the Bank of Japan (18 December), plus quarterly futures and options expiry on 18 December.",
+ "date": "2026-12-15",
+ "market": "Bitcoin trades near $44.3k on 15 December, down about 6% in a day and 32% in 30 days, and sits below its 20-day (about $51.2k) and 50-day (about $60.1k) averages; only 3% of the screen's coins are in uptrends. US spot bitcoin ETFs lost about $289M on 14 December, the third straight day of outflows, which puts December at about $1.09B out after one week of inflows. The pressure comes from a strong dollar (DXY at a 21-month high near 106 on 15 December), the Fed's 25bp hike on 9 December with more tightening signalled for 2027, year-end tax-loss selling, and the fear since early December that AI and quantum advances could threaten crypto signatures. Support is the 5 December low near $40.8k, then $40k; resistance is $50k and the 20-day average near $51k. This week brings US PPI (15 December), retail sales (16 December), ECB and Bank of England decisions (17 December), the Bank of Japan (18 December) and quarterly futures and options expiry on 18 December.",
  "market_sources": [
-  "https://cryptobriefing.com/bitcoin-climbs-back-above-51000/",
-  "https://coinstats.app/news/94c54d331d1379cff16839aba925a0fa6de63663b46636857013447e61362084_Bitcoin-sits-about-65-under-its-126080-peak-as-the-selloff-deepens/",
-  "https://fortune.com/article/price-of-bitcoin-12-11-2026/",
-  "https://thriveinmarkets.com/calendar/2026-12-14/",
-  "https://www.devdiscourse.com/article/international/4019912-graphic-take-five-2026s-last-act"
+  "https://www.cryptotimes.io/2026/12/15/bitcoin-price-today-btc-slides-toward-44300-amid-extreme-fear-and-bearish-territory/",
+  "https://invezz.com/news/2026/12/15/bitcoin-sinks-8-as-a-dangerous-combination-of-bearish-signals-emerges/",
+  "https://en.coin-turk.com/bitcoin-falls-below-44500-as-spot-etf-outflows-hit-third-consecutive-day/",
+  "https://www.cryptobriefing.com/bitcoin-falls-below-41000-first-time-since-2024/",
+  "https://coinalertnews.com/news/2026/12/13/fed-central-banks-ai-earnings"
  ],
  "coins": {
-  "MON": {
+  "ONDO": {
    "verdict": "Supports the short.",
-   "note": "MON is down about 51% in 30 days after the 24 November unlock, and the next release is expected on 24 December (the desk's earlier DefiLlama read put it near 493M MON, about 1.9% of float). Usage looks thin: Perpl, a perps app on Monad, said on 10 December it will close, citing low user numbers and the loss of its main liquidity partner. On 9 December Monad set out quantum-resistant upgrades starting January 2027. Risk: price has bounced from about $0.0065 on 12 December to $0.0075 with open interest up 7% in a day, so shorts are crowding in after the drop; the stop is 28% away.",
+   "note": "ONDO is down about 36% in 30 days and broke below its 20-day low today at about $0.199. The protocol keeps almost nothing of what it earns: about $26k of revenue against $9.0M of fees in 30 days. The big unlock is 918M ONDO (about 18.9% of circulating supply) on 17 January 2027, just outside the 30-day window, and it may weigh on price before then. Risk: shorts are crowded (funding about -33% a year, so shorts pay) and the business keeps adding deals, including a Hanwha Asset Management tie-up and $63M moved into tokenized STRC by Saturn on 14 December.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/monad/latest-updates/"
+    "https://defillama.com/unlocks/ondo-finance",
+    "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/",
+    "https://pluang.com/en/news-feed/aset-tokenisasi-ondo-tembus-4-miliar-outlook-teknikal"
+   ]
+  },
+  "ZEC": {
+   "verdict": "Weak case.",
+   "note": "ZEC is down about 19% in 7 days to about $624 as the early-December quantum rally unwinds: it jumped to about $917 on 4 December after the Bonsai post-quantum signature plan, then fell through the $682 late-November low. ZEC has no token unlocks. The NU8 upgrade with Bonsai went live on testnet on 11 December; mainnet is officially TBD, but HTX said it will pause ZEC deposits from 22:00 UTC on 16 December ahead of an expected activation around 17 December. Risk: a clean mainnet launch could revive the quantum story, and ZEC barely tracks BTC (beta about 0.36) with very wide daily ranges, so a market bounce or a short squeeze could hit the stop fast.",
+   "sources": [
+    "https://cryptoticker.io/en/zcash-price-prediction-zec-drops-quantum-rally/",
+    "https://pro.edgex.exchange/en-US/news/article/zcash-price-falls-amid-etf-outflows",
+    "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears"
    ]
   },
   "ZRO": {
    "verdict": "Supports the short.",
-   "note": "ZRO is down about 55% in 30 days, and about 23.6M ZRO for strategic partners and core contributors (about 3.6% of float) unlocks on 20 December. 30-day revenue of about $134k is tiny against a $421M market cap. Abstract, a chain that uses LayerZero messaging, shuts down on 15 December, with warnings that some cross-chain withdrawals may not complete. Risk: LayerZero's first post-quantum hard fork is due 18 December, two days before the unlock, and in a market scared about broken encryption that could draw buyers; the stop is 30% away.",
+   "note": "ZRO is down about 58% in 30 days, and 23.63M ZRO for core contributors and strategic partners (about 3.6% of circulating supply) unlocks on 20 December. Revenue of about $134k in 30 days is tiny next to a $388M market cap, and the project has lost a string of partners since its April security incident, including Kraken, Lombard and BitGo moving to other bridges. Risk: after a drop this deep the selling may be largely done, and LayerZero's first post-quantum hard fork, targeted for 18 December, could spark a relief rally.",
    "sources": [
+    "https://defillama.com/unlocks/layerzero",
     "https://coinmarketcap.com/cmc-ai/layerzero/latest-updates/",
-    "https://www.aicoin.com/en/article/561125"
-   ]
-  },
-  "ONDO": {
-   "verdict": "Weak case.",
-   "note": "ONDO is down about 27% in 30 days and keeps very little of what the protocol earns: about $22k of revenue against $8.6M of fees in 30 days. The big unlock is on 18 January 2027, outside the 30-day window, and reports differ on its size. The business is still growing: Ondo reported over $4B of tokenized assets across 13 chains on 11 December. Risk: price sits near its 20-day low of $0.204 after nine weekly down closes, traders are watching for a higher low near $0.21, and funding is low, so shorts aren't paid much to wait five weeks for the unlock.",
-   "sources": [
-    "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/"
-   ]
-  },
-  "VVV": {
-   "verdict": "Weak case.",
-   "note": "VVV is the screen's strongest trend, up about 35% in 30 days. On 11 December Venice confirmed plans to cut yearly emissions from 2M to 1.8M VVV on 5 January, 1.5M on 5 February and 1M on 5 March 2027. Against it: researchers alleged some 'private' image-model requests went to outside providers, which founder Erik Voorhees disputed on 8 December, and price has gone flat over the past week (down 1.5%). The desk does not trade longs outright in this regime.",
-   "sources": [
-    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates"
+    "https://www.aicoin.com/en/article/561125",
+    "https://protos.com/layerzero-has-lost-a-dozen-partnerships-this-year/"
    ]
   },
   "PONS": {
    "verdict": "Argues against it.",
-   "note": "PONS listed on Robinhood Crypto for US spot trading on 10 December. It fell 24% to $0.106 on 11 December, then rebounded to about $0.14 by today. The business underneath is shrinking fast: monthly fees fell from $137M in September to $4.59M in November, and protocol revenue from $23.4M to about $668k. On 11 December futures volume was about 5 times spot, so the moves are leverage-driven. Risk to the long: with a beta near 2.4 and fees down about 97%, a listing bounce can unwind quickly.",
+   "note": "PONS is up about 20% in 7 days after its US Robinhood listing on 10 December, but the ride has been violent: it fell about 28% in one hour on 10 December and more than 20% again by 12 December. The business is shrinking: monthly fees fell from $137M in September to $4.59M in November, and revenue from $23.4M to about $668k. All 1B tokens have circulated since launch, so there are no unlocks. Risk to the long: a $87M token moving on listing hype and leverage, with a 37% stop, can give back the whole week in a day.",
    "sources": [
-    "https://en.cryptonomist.ch/2026/12/11/robinhood-pons-token/",
-    "https://www.coingabbar.com/en/pons-price-prediction-support-resistance-market-outlook",
-    "https://coinmarketcap.com/cmc-ai/pons/latest-updates/"
+    "https://coinmarketcap.com/cmc-ai/pons/latest-updates/",
+    "https://pluang.com/en/news-feed/pons-turun-27-persen-dalam-hampir-satu-jam",
+    "https://blockworks.com/token-transparency/filing/pons"
    ]
   },
-  "ENA": {
-   "verdict": "Supports the long.",
-   "note": "ENA is up about 17% in 7 days after Tether said on 9 December it plans a strategic investment in Ethena Labs, with an option to buy up to 3% of ENA's supply over the next year; Ethena will distribute USDT and USAT and plans a USDT lending business in Q1 2027. Monthly investor unlocks ended with an accelerated release on 5 October 2026; team tokens still vest. Arthur Hayes said on 12 December his fund doubled its ENA exposure. Risk: deal terms weren't disclosed, USDe supply of about $4.6B is below the $7.5B needed to turn on the buyback fee switch, and funding is at the cap, so longs are paying to hold. The desk does not trade longs outright in this regime.",
+  "LTC": {
+   "verdict": "Weak case.",
+   "note": "LTC is up about 11% in 7 days while the market fell, after a 13% jump to about $40.20 on 11 December, and it has mostly held near $39-40 since. No news explains the move; reports point to rising futures open interest with negative funding, and the next halving is expected around July 2027. As a proof-of-work coin it has no unlocks. Risk: a move with no clear cause in a risk-off tape often gets given back, and LTC still trades below its 50-day average near $44.",
    "sources": [
-    "https://coincentral.com/ethena-ena-price-jumps-27-as-tether-eyes-up-to-3-of-token-supply/",
-    "https://coinmarketcap.com/cmc-ai/ethena/latest-updates",
-    "https://www.kucoin.com/blog/ethena-ena-tokenomics-buyback-vc-unlocks"
+    "https://cryptoticker.io/en/litecoin-rally-crypto-news-13-percent",
+    "https://coinmarketcap.com/top-stories/6b1e18f4d75f813dbb07f021/",
+    "https://www.kucoin.com/news/flash/litecoin-surges-35-amid-network-activity-and-2027-halving-expectations"
+   ]
+  },
+  "HYPE": {
+   "verdict": "Weak case.",
+   "note": "HYPE has held flat over 7 days near $59 while BTC fell about 6%, and the protocol earned about $93M of revenue in 30 days, which goes to buying HYPE. But activity is cooling: daily volume fell from $24.7B at the start of December to $7.5B on 8 December, and daily buybacks from $22.7M on 3 December to $1.5M on 8 December. Team tokens vest monthly; about 9.92M HYPE (about 1% of max supply) was scheduled on 6 December, so another tranche is likely around 6 January. Risk: thinner buybacks and the next team unlock leave less support if the market keeps falling.",
+   "sources": [
+    "https://bitcoinworld.co.in/hyperliquid-hype-buybacks-plunge-93/",
+    "https://en.coin-turk.com/hyperliquid-buys-back-22-65-million-in-hype-as-price-drops-to-56-92/",
+    "https://coinranking.com/news/hyperliquids-team-unlock-december-6-9-92-million-hype-0-99",
+    "https://coinmarketcap.com/academy/article/hyperliquid-hype-buybacks-abraxas-sale"
    ]
   }
  }
