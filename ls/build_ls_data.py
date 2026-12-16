@@ -38,6 +38,9 @@ def main(root="."):
                     "summary_30d": k4.get("summary_30d"), "changes": ch[-40:][::-1], "overlap": overlap}}
     os.makedirs(f"{root}/ls_dashboard", exist_ok=True)
     json.dump(out, open(f"{root}/ls_dashboard/data.json", "w"), separators=(",", ":"))
+    me = load(f"{root}/data/me/latest.json")
+    if me:   # kept out of data.json and out of git: the repo is public
+        json.dump(me, open(f"{root}/ls_dashboard/me.json", "w"), separators=(",", ":"))
     print(f"ls data.json: {len(scr.get('coins', []))} coins, {len(book)} book entries, {len(pos)} k4rl positions")
 
 

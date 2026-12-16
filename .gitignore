@@ -1,3 +1,5 @@
 .env
 __pycache__/
 ls/backtest/candles/
+data/me/
+ls_dashboard/me.json
