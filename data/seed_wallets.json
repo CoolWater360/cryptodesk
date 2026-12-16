@@ -1,5 +1,5 @@
 {
- "built": 1797402098,
+ "built": 1797405778,
  "winners_used": 10,
  "min_hits": 3,
  "seeds": [
@@ -8,8 +8,8 @@
    "winners": 3,
    "symbols": [
     "DMR",
-    "TWO",
-    "OPCAT"
+    "OPCAT",
+    "TWO"
    ],
    "median_delay_min": 61.8,
    "median_sol": 1.62,
@@ -25,45 +25,38 @@
    ]
   ],
   [
-   "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
-   [
-    "ZOGE",
-    "CALYPSO"
-   ]
-  ],
-  [
    "4XYMGFndHMUSD7wUb4upytSNNsEmNjrjxUXyErLdbBSU",
    [
-    "TWO",
-    "BEAT"
+    "BEAT",
+    "TWO"
    ]
   ],
   [
    "53JGzWmneUivUP7odawk47sXgozLvVKj4Fs27B2wL3k2",
    [
-    "TWO",
-    "BEAT"
+    "BEAT",
+    "TWO"
    ]
   ],
   [
    "5cxJRGr4r5m6rqr2omQupxDWgLGGEMnWHvdzZqXEkVDh",
    [
-    "TWO",
-    "BEAT"
+    "BEAT",
+    "TWO"
    ]
   ],
   [
    "93mWo3sK5rFWLdtez5jvDJGP9P7kjfvPPDo4oGnFNqVA",
    [
-    "TWO",
-    "BEAT"
+    "BEAT",
+    "TWO"
    ]
   ],
   [
    "DF4qVoMnNv5r64hfcGM6XiLku98QDLdFQf82UokGDV4T",
    [
-    "TWO",
-    "BEAT"
+    "BEAT",
+    "TWO"
    ]
   ],
   [
@@ -71,6 +64,13 @@
    [
     "OPCAT",
     "CALYPSO"
+   ]
+  ],
+  [
+   "3zNWpeRBZY7c5eS5fYboheQP5juPqD525qixxbjiVhEQ",
+   [
+    "CALYPSO",
+    "ZOGE"
    ]
   ]
  ]
