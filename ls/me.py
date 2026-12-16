@@ -119,6 +119,16 @@ def main():
         if len(f) < 2000:
             break
         start = max(x["time"] for x in f) + 1
+    opened = {}
+    for f in sorted(fills, key=lambda x: x["time"]):          # last time each position was opened from flat
+        if f["dir"].startswith("Open") and float(f.get("startPosition", 1)) == 0:
+            opened[f["coin"]] = f["time"] // 1000
+    for p in pos:
+        if p["coin"] in opened:
+            p["opened"] = opened[p["coin"]]
+            p["close_by"] = time.strftime("%Y-%m-%d", time.gmtime(opened[p["coin"]] + 14 * 86400))
+            if now > opened[p["coin"]] + 14 * 86400:
+                p["flags"].append("past the 14-day time stop: close it")
     closes = [{"ts": f["time"] // 1000, "coin": f["coin"], "dir": f["dir"], "px": float(f["px"]),
                "pnl": round(float(f["closedPnl"]) - float(f["fee"]), 2)} for f in fills if f["dir"].startswith("Close")]
     fees = sum(float(f["fee"]) for f in fills)

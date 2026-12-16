@@ -57,9 +57,9 @@ header h1{font-size:clamp(30px,5vw,50px);max-width:22ch}
 </style>
 <section class="sec me" id="mesec" hidden><div class="w">
   <h2>Your book</h2>
-  <p class="lede mute">Your Hyperliquid account through FOMO, read from the chain each morning. Each position is checked against the desk plan it came from: is there a stop on the exchange, does liquidation sit beyond it, and does the stop match the plan.</p>
+  <p class="lede mute">Your Hyperliquid account through FOMO, read from the chain each morning. Each position is checked against the desk plan it came from: is there a stop on the exchange, does liquidation sit beyond it, does the stop match the plan, and the date the 14-day time stop says to close it if neither stop nor target has hit.</p>
   <div class="figs" id="mefigs"></div>
-  <table class="stack"><thead><tr><th>Market</th><th>Side</th><th class="n">Entry</th><th class="n">Now</th><th class="n">Stop</th><th class="n">Liq.</th><th class="n">Lose at stop</th><th class="n">Make at target</th><th class="n">P&amp;L</th><th>Check</th></tr></thead><tbody id="mepos"></tbody></table>
+  <table class="stack"><thead><tr><th>Market</th><th>Side</th><th class="n">Entry</th><th class="n">Now</th><th class="n">Stop</th><th class="n">Liq.</th><th class="n">Lose at stop</th><th class="n">Make at target</th><th class="n">P&amp;L</th><th>Close by</th><th>Check</th></tr></thead><tbody id="mepos"></tbody></table>
   <h3 style="font-size:20px;margin:22px 0 10px">Closed in the last 30 days</h3>
   <table class="stack"><thead><tr><th>When</th><th>Market</th><th>Trade</th><th class="n">Exit</th><th class="n">P&amp;L after fees</th></tr></thead><tbody id="meclosed"></tbody></table>
 </div></section>
@@ -262,7 +262,7 @@ function renderMe(m){
   const d2=v=>v==null?'–':(v<0?'-$':'$')+Math.abs(v).toFixed(2);
   $('#mesec').hidden=false;
   $('#mefigs').innerHTML=[['Account',d2(m.equity),'y'],['Lost if every stop hits',d2(m.risk_at_stops)],['That is, of the account',m.risk_pct==null?'–':m.risk_pct+'%'],['Free cash',d2(m.free_usdc)],['Realised, 30 days',d2(m.realised_30d)],['Fees, 30 days',d2(m.fees_30d)]].map(([l,v,c])=>`<div class="${c||''}"><b>${esc(v)}</b><span class="mute">${esc(l)}</span></div>`).join('');
-  $('#mepos').innerHTML=m.positions.map(p=>`<tr><td>${esc(p.coin.replace('xyz:',''))}</td><td>${esc(p.side)} ${esc(p.lev)}x</td><td class="n">${esc(px(p.entry))}</td><td class="n">${esc(px(p.px))}</td><td class="n">${esc(px(p.stop))}</td><td class="n">${esc(px(p.liq))}</td><td class="n">${esc(d2(p.loss_at_stop))}</td><td class="n">${esc(d2(p.gain_at_target))}</td><td class="n">${esc(d2(p.upnl))}</td><td>${p.flags.length?p.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join(''):'<span class="flag ok">matches the desk plan</span>'}</td></tr>`).join('')||'<tr><td colspan="10" class="mute">No open positions.</td></tr>';
+  $('#mepos').innerHTML=m.positions.map(p=>`<tr><td>${esc(p.coin.replace('xyz:',''))}</td><td>${esc(p.side)} ${esc(p.lev)}x</td><td class="n">${esc(px(p.entry))}</td><td class="n">${esc(px(p.px))}</td><td class="n">${esc(px(p.stop))}</td><td class="n">${esc(px(p.liq))}</td><td class="n">${esc(d2(p.loss_at_stop))}</td><td class="n">${esc(d2(p.gain_at_target))}</td><td class="n">${esc(d2(p.upnl))}</td><td>${esc(p.close_by?new Date(p.close_by+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'–')}</td><td>${p.flags.length?p.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join(''):'<span class="flag ok">matches the desk plan</span>'}</td></tr>`).join('')||'<tr><td colspan="11" class="mute">No open positions.</td></tr>';
   $('#meclosed').innerHTML=m.closed_30d.slice(0,15).map(c=>`<tr><td>${esc(ago(c.ts))}</td><td>${esc(c.coin.replace('xyz:',''))}</td><td>${esc(c.dir)}</td><td class="n">${esc(px(c.px))}</td><td class="n">${esc(d2(c.pnl))}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Nothing closed yet.</td></tr>';
 }
 fetch('me.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(m=>{if(m)renderMe(m)}).catch(()=>{});
