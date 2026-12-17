@@ -16,3 +16,21 @@
 {"ts": 1797283355, "coin": "xyz:RBLX", "event": "closed long", "value": 29484, "lev": 3}
 {"ts": 1797297739, "coin": "HYPE", "event": "cut long", "value": 20404, "lev": 3, "change_pct": -79}
 {"ts": 1797322925, "coin": "xyz:LLY", "event": "opened short", "value": 9996, "lev": 3}
+{"ts": 1797493765, "coin": "LTC", "event": "opened short", "value": 24707, "lev": 3}
+{"ts": 1797493765, "coin": "AAVE", "event": "opened short", "value": 27592, "lev": 3}
+{"ts": 1797493765, "coin": "DOT", "event": "added to short", "value": 25426, "lev": 3, "change_pct": 69}
+{"ts": 1797493765, "coin": "LIT", "event": "cut short", "value": 24974, "lev": 1, "change_pct": -32}
+{"ts": 1797493765, "coin": "AZTEC", "event": "cut short", "value": 10261, "lev": 3, "change_pct": -49}
+{"ts": 1797493765, "coin": "xyz:AMD", "event": "cut short", "value": 19126, "lev": 3, "change_pct": -50}
+{"ts": 1797493765, "coin": "xyz:EWY", "event": "cut short", "value": 13389, "lev": 3, "change_pct": -50}
+{"ts": 1797493765, "coin": "xyz:BE", "event": "cut short", "value": 88645, "lev": 3, "change_pct": -25}
+{"ts": 1797493765, "coin": "WLD", "event": "closed short", "value": 22923, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:XYZ100", "event": "closed short", "value": 201561, "lev": 5}
+{"ts": 1797493765, "coin": "xyz:AAPL", "event": "closed short", "value": 152065, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:MSFT", "event": "closed short", "value": 23415, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:MU", "event": "closed short", "value": 25960, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:LLY", "event": "closed short", "value": 9809, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:SKHX", "event": "closed short", "value": 23175, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:CRWV", "event": "closed short", "value": 26735, "lev": 3}
+{"ts": 1797493765, "coin": "xyz:SP500", "event": "closed short", "value": 208676, "lev": 5}
+{"ts": 1797493765, "coin": "xyz:NBIS", "event": "closed short", "value": 25567, "lev": 3}
