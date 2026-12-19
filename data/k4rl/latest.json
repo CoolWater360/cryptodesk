@@ -1,83 +1,72 @@
 {
- "ts": 1797580151,
+ "ts": 1797666558,
  "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
- "equity": 2711954,
- "usdc_spot_included": 3054106,
+ "equity": 2350942,
+ "usdc_spot_included": 2667173,
  "positions": {
   "BTC": {
    "coin": "BTC",
    "side": "short",
-   "size": 51.54739,
-   "value": 2312983,
-   "margin": 877136,
+   "size": 72.64947,
+   "value": 3425713,
+   "margin": 1107901,
    "lev": 3,
-   "entry": 46432.7,
-   "upnl": 80503,
+   "entry": 46833.0,
+   "upnl": -23315,
    "market": "crypto"
   },
-  "SOL": {
-   "coin": "SOL",
-   "side": "short",
-   "size": 12357.59,
-   "value": 688676,
-   "margin": 280300,
+  "ETH": {
+   "coin": "ETH",
+   "side": "long",
+   "size": 2180.1366,
+   "value": 3426303,
+   "margin": 1147242,
    "lev": 3,
-   "entry": 58.8063,
-   "upnl": 38028,
+   "entry": 1566.03,
+   "upnl": 12141,
    "market": "crypto"
   },
   "TRUMP": {
    "coin": "TRUMP",
    "side": "short",
    "size": 50904.8,
-   "value": 38814,
-   "margin": 24261,
+   "value": 40195,
+   "margin": 22820,
    "lev": 3,
    "entry": 0.78543,
-   "upnl": 1168,
+   "upnl": -213,
    "market": "crypto"
   },
   "xyz:GOOGL": {
    "coin": "xyz:GOOGL",
    "side": "long",
-   "size": 312.459,
-   "value": 86248,
-   "margin": 29516,
+   "size": 736.01,
+   "value": 209800,
+   "margin": 72979,
    "lev": 3,
-   "entry": 272.082,
-   "upnl": 1233,
-   "market": "xyz"
-  },
-  "xyz:MSTR": {
-   "coin": "xyz:MSTR",
-   "side": "short",
-   "size": 31655.544,
-   "value": 1777585,
-   "margin": 1500740,
-   "lev": 5,
-   "entry": 85.673,
-   "upnl": 934450,
+   "entry": 278.548,
+   "upnl": 4785,
    "market": "xyz"
   }
  },
  "summary_30d": {
-  "realised_30d": 1424131,
-  "fees_30d": 74953,
-  "fills_30d": 2625,
-  "closing_fills_30d": 957,
-  "win_rate_closes": 0.43,
+  "realised_30d": 2121312,
+  "fees_30d": 84757,
+  "fills_30d": 2833,
+  "closing_fills_30d": 1072,
+  "win_rate_closes": 0.46,
   "best": [
    [
-    "BTC",
-    836274
+    "xyz:MSTR",
+    1049491
    ],
    [
-    "xyz:MSTR",
-    306653
+    "BTC",
+    813645
    ],
    [
     "SOL",
-    146429
+    119719
    ],
    [
     "ZEC",
@@ -85,7 +74,7 @@
    ],
    [
     "ETH",
-    68113
+    67774
    ]
   ],
   "worst": [
@@ -107,7 +96,7 @@
    ],
    [
     "NEAR",
-    -10911
+    -10211
    ]
   ]
  }

@@ -1,82 +1,85 @@
 {
- "date": "2026-12-18",
- "market": "Bitcoin was about $44.9k at this morning's screen run, down about 4.5% in 7 days and 29% in 30 days, below its 20-day and 50-day averages; 12% of the screen's coins are in uptrends, against 6% yesterday. It fell to $42,450 on 16 December, rebounded to $46,444 on 17 December, then slipped back; the Bank of Japan raised its rate to 1.5% overnight, as expected, and signalled more hikes. The ECB also raised by 0.25 points on 17 December, the Bank of England held at 4% in a 5-4 vote, and the Fed raised last week. US spot bitcoin ETFs lost $89M on 17 December, the sixth outflow day in a row, about $1.15B in total; the Fear & Greed index is 8. Support is about $44.3k, then $43.8k and $42.5k; resistance is $45.5k, then $46.4k. Next up: US PCE inflation and Q3 GDP on 23 December, then about $12B of bitcoin options expire on 25 December in thin holiday trading.",
+ "date": "2026-12-19",
+ "market": "Bitcoin was about $47.2k at this morning's screen run, up about 5% in a day but down 1% in 7 days and 24% in 30 days, and still below its 20-day average near $49.3k and its 50-day near $58k. 21% of the screen's coins are in uptrends, against 12% yesterday, so the regime stays risk-off. No single cause for the rebound is confirmed; reports point to short covering after heavy bearish positioning, and futures open interest was $36.5B on 19 December, near the top of its one-year range, so sharp moves either way are possible. US spot bitcoin ETFs took in $12.6M on 18 December, ending six outflow days, but still lost $902M over the week. Resistance is $47.8k-$48k, then $50k; support is $44k, then $42.5k and $40k. Next up: US PCE inflation and Q3 GDP on 23 December, then about $12B of bitcoin options expire on 25 December, with US markets closed for Christmas.",
  "market_sources": [
-  "https://cryptoticker.io/en/etf-outflows-japan-rate-hike-bitcoin-price-44800/",
-  "https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---18th-december-2026",
-  "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-18-2026",
-  "https://www.fool.com/investing/2026/12/16/why-bitcoin-is-down-again/",
-  "https://thriveinmarkets.com/calendar/2026-12-21/"
+  "https://www.thecoinrepublic.com/2026/12/19/bitcoin-price-jumps-above-47k-as-leverage-soars-is-50k-next/",
+  "https://www.cryptotimes.io/2026/12/19/bitcoin-price-today-btc-rebounds-to-47000-with-5-daily-gain-after-mid-week-dip/",
+  "https://globaleye24.com/news/bitcoin-jumps-to-47-000-as-record-bearish-bets-are-squeezed-6044",
+  "https://crypto.news/crypto-etf-outflows-bitcoin-ethereum-december-18-2026/",
+  "https://thriveinmarkets.com/calendar/2026-12-21/",
+  "https://news.bitcoin.com/market-updates/bitcoin-faces-a-12b-christmas-options-expiry-as-traders-turn-defensive/"
  ],
  "coins": {
-  "NEAR": {
+  "XPL": {
    "verdict": "Supports the short.",
-   "note": "NEAR is about $2.27, down 12% in 7 days and 31% in 30 days, after trading below $2.20 on 16 December. No unlock is scheduled in the next 30 days, and 30-day revenue of about $2.2M is small against a $3.0B market cap. Perp open interest fell from 252M to 242M NEAR between 15 and 16 December. Main risk: the daily RSI was near 29 on 16 December, which is oversold, NEAR ETFs took in about $1M on 17 December, and a post-quantum validator upgrade is planned for Q1 2027, so a bounce is possible; the stop is 24% away.",
+   "note": "XPL is about $0.0261, up 2% in 7 days but down 44% in 30 days. The 25 December unlock looks larger than this desk said yesterday: the monthly schedule is about 228M XPL, roughly 4.6% of circulating supply and worth about $5.9M, once team and investor tokens are counted; DefiLlama lists only the 88.9M ecosystem part. On 14 December a risk manager proposed a lower USDe cap on Aave's Plasma market after deposits there fell 59% in 30 days. Main risk: card spending on the chain rose 54% in November to $76.6M, fee-funded buybacks are planned for early 2027, the unlock is well known, and the price is already close to its low.",
    "sources": [
-    "https://www.fxstreet.com/cryptocurrencies/news/near-protocol-price-forecast-near-sell-off-persists-eyeing-200-202612161548",
-    "https://defillama.com/unlocks/near",
-    "https://www.chaincatcher.com/en/article/2313920",
-    "https://www.ad-hoc-news.de/boerse/news/marktberichte/near-protocol-price-q1-2027-post-quantum-validator-migration-planned/70681023",
-    "https://coinmarketcap.com/top-stories/6b229a1422c00f0bb08028cc/"
+    "https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/",
+    "https://coinstats.app/news/9914d647bc8b9f71b6a0d7790e4825628c8e5e1bc9b07b3cd106502514ed5e7a_XPL-unlock-on-October-25-one-cliff-becomes-24-monthly-tranches-what-investors-need-to-know/",
+    "https://defillama.com/unlocks/plasma"
+   ]
+  },
+  "NEAR": {
+   "verdict": "Weak case.",
+   "note": "NEAR is about $2.44, down 1% in 7 days and 24% in 30 days, after bouncing from about $2.22 on 16 December. The trend is still down, but the fall has followed the wider market rather than bad news about NEAR. Usage argues against the short: NEAR Intents averaged $214M of swaps a day in the first 12 days of December, against $145M in November, and a cut in yearly issuance from 2.5% to 1.6% is planned from early 2027. Today's search found no new unlock. Main risk: the rebound continues with bitcoin; the stop is 18% away.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/",
+    "https://coinmarketcap.com/cmc-ai/near-protocol/price-analysis",
+    "https://cryptonews.net/news/analytics/33911230/"
+   ]
+  },
+  "ZEC": {
+   "verdict": "Weak case.",
+   "note": "ZEC is about $684, down 4% in 7 days and 24% in 30 days, but up about 14% from its 16 December low of $597. The NU8 upgrade went live on 17 December and added quantum-resistant signatures for transparent addresses; shielded ones are still in development. The ZEC ETF took in $3.3M on 17 December and $1.6M on 18 December, after $3M of outflows earlier in the week. ZEC is mined, so there are no token unlocks. Main risk: the quantum theme and ETF inflows extend the bounce; the stop is 22% away.",
+   "sources": [
+    "https://coinpaper.com/40625/zcash-price-prediction-zec-rebounds-11-but-can-it-return-to-1-000",
+    "https://crypto.news/crypto-etf-outflows-bitcoin-ethereum-december-18-2026/",
+    "https://www.kucoin.com/news/flash/zec-spot-etf-sees-1-58m-net-inflow-on-december-18",
+    "https://www.tradingkey.com/analysis/cryptocurrencies/btc/262352455-crypto-zcash-zec-btc-nsa-tradingkey"
    ]
   },
   "ONDO": {
    "verdict": "Supports the short.",
-   "note": "ONDO is about $0.207, down 5% in 7 days and 30% in 30 days. The big unlock is now inside the 30-day window: 918M ONDO, about 18.9% of circulating supply and worth about $191M, on 17 January 2027. Usage is growing (over $4B of tokenized assets reported on 11 December), but 30-day protocol revenue was only about $41k. Main risk: steady partnership news, such as Hanwha on 14 December and Chainlink pricing for 16 stock perps on 17 December, can spark a squeeze, and the unlock date is widely known, so some of it may already be priced in.",
+   "note": "ONDO is about $0.225, up 5% in 7 days but down 25% in 30 days. DefiLlama shows 918M ONDO, about 18.9% of circulating supply, unlocking on 17 January 2027; CoinMarketCap records 1.71B against 18 January, so the exact single-day amount is unclear. Protocol revenue was only about $45k over 30 days. Main risk: the unlock date is widely known, partnership news is steady (Chainlink pricing for 16 stock perps on 17 December), and the price rose about 8% in the past day.",
    "sources": [
     "https://defillama.com/unlocks/ondo-finance",
     "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/"
    ]
   },
-  "XPL": {
-   "verdict": "Weak case.",
-   "note": "XPL is about $0.0247, down 2% in 7 days and 46% in 30 days. An unlock of 88.9M XPL, about 1.8% of circulating supply and worth about $2.2M, is due on 25 December. Recent news leans against the short: on 11 December Plasma said membership fees will fund XPL buybacks and that XPL rewards end in early 2027, and card spending on the chain rose 54% in November to $76.6M. Main risk: much of the fall has already happened, with the price close to the $0.023 all-time low of 7 December; the coin is volatile, and the stop is 38% away.",
-   "sources": [
-    "https://defillama.com/unlocks/plasma",
-    "https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/"
-   ]
-  },
-  "ZEC": {
-   "verdict": "Weak case.",
-   "note": "ZEC is about $646, down 10% in 7 days and 29% in 30 days. The NU8 post-quantum upgrade went live on 17 December; ZEC was up about 4.5% at $655 just after and has since given back a little. ZEC is mined, so there are no token unlocks. The trend still points down, but ZEC ETFs took in $3.3M on 17 December after outflows earlier in the week. Main risk: quantum-security demand and returning ETF inflows extend the bounce; the stop is 24% away.",
-   "sources": [
-    "https://beincrypto.com/zcash-nu8-quantum-upgrade-live/",
-    "https://www.chaincatcher.com/en/article/2313920"
-   ]
-  },
   "ZRO": {
    "verdict": "Supports the short.",
-   "note": "ZRO is about $0.657, up 1% in 7 days but down 53% in 30 days. An unlock of 23.6M ZRO, about 3.6% of circulating supply and worth about $15.6M, lands on 20 December, and 30-day revenue was only about $134k. Today's search covered the unlock only, not other news. Main risk: the price has stopped falling over the past week, and a known unlock can be followed by a relief bounce; the stop is 26% away.",
+   "note": "ZRO is off today's list but still open in the paper book. It is about $0.738, up 12% in 7 days and down 44% in 30 days. An unlock of 23.6M ZRO, about 3.6% of circulating supply and worth about $16.4M, lands on 20 December at 02:31 UTC, and 30-day revenue was only about $134k. Today's search covered the unlock only, not other news. Main risk: the price has been rising into a known unlock, so a relief rally after it is possible.",
    "sources": [
-    "https://defillama.com/unlocks/layerzero",
-    "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-18-2026"
+    "https://defillama.com/unlocks/layerzero"
+   ]
+  },
+  "INIT": {
+   "verdict": "Argues against it.",
+   "note": "INIT is about $0.317, up 113% in 7 days, while its blockchain was halted. An attacker took about $3.5M in USDC on 16 December, the third exploit since October; the network stopped, Upbit and Bithumb suspended INIT withdrawals, and an 18 December report said no restart time had been given. One exchange's analysis puts futures volume at about 15 times spot and says a short squeeze is possible; funding on Hyperliquid is about -511% a year, so shorts are paying longs heavily. The next unlock found is on 24 April 2027. Main risk: the squeeze ends and the price falls back fast; the market cap is only about $71M.",
+   "sources": [
+    "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821",
+    "https://en.coinotag.com/initia-init-rally-88-percent-network-halt",
+    "https://www.cryptotimes.io/2026/12/17/initias-init-price-gains-23-despite-3-5m-exploit-and-673k-liquidations/",
+    "https://es.finance.yahoo.com/noticias/subi%C3%B3-precio-initia-init-semana-164758012.html",
+    "https://defillama.com/unlocks/initia"
+   ]
+  },
+  "STRK": {
+   "verdict": "Weak case.",
+   "note": "STRK is about $0.0446, up 19% in 7 days and 41% in 30 days, on the quantum-security theme. On 17 December Starknet said quantum-resistant accounts are live in its Bramble wallet, and a testnet for its own base chain is planned for January 2027. Against the long, up to 127M STRK, about 1.5% of circulating supply, can unlock on 15 January. The theme has already reversed once: on 9 December STRK was 37% below its 6 December high. Main risk: the theme fades again; the coin is so volatile that the stop is 51% away.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
+    "https://coinmarketcap.com/academy/article/starknet-price-quantum-resistant-tokens-reverse",
+    "https://www.coingabbar.com/en/upcoming-crypto-token-unlocks-2027-verified-dates-and-gaps"
    ]
   },
   "VVV": {
    "verdict": "Supports the long.",
-   "note": "VVV is about $26.40, up 21% in 7 days and 22% in 30 days while the market fell. Venice plans to cut yearly issuance from 2M to 1M VVV by 5 March 2027, starting with a cut to 1.8M on 5 January, and it burned 22,127 VVV on 7 December. No single large unlock is scheduled; team tokens release at about 72,000 VVV a week, roughly 0.6% of circulating supply over 30 days. Main risks: no confirmed news explains this week's rise, supply still grows after the cuts, and the desk's backtest says longs lost money, so it is not traded outright.",
+   "note": "VVV is about $28.08, up 26% in 7 days and 28% in 30 days while the market fell. Yearly issuance is due to drop from 2M to 1.8M VVV on 5 January, then to 1.5M in February and 1M in March, and on 17 December Venice bought Lithos Computer, which makes a tool for AI coding agents. No single large unlock is scheduled; the team release is about 72,000 VVV a week, worth about $2M. Main risks: the issuance cuts are already public, each appears to need a manual transaction, the price is near its 20-day high of $29.44, and the desk's backtest says longs lost money, so it is not traded outright.",
    "sources": [
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
     "https://coinmarketcap.com/cmc-ai/venice-token/price-analysis",
-    "https://coinmarketcap.com/top-stories/6b1b52ccf7a119555a2d754e/",
-    "https://defillama.com/unlocks/venice",
-    "https://tokenomist.ai/research/venice-earns-150-million-vvv-gets-about-a-tenth"
-   ]
-  },
-  "ALGO": {
-   "verdict": "Weak case.",
-   "note": "ALGO is about $0.104, up 2% in 7 days and 34% in 30 days, and has tended to move against bitcoin. The rise rests on the post-quantum theme: a Grayscale assessment reported on 17 December rates Algorand and Stellar ahead of most major chains. I found no unlock schedule, revenue figures or usage growth to back the price. Main risk: the theme fades, as it did after the early-December spike above $0.11; the stop is 28% away and the desk does not trade longs outright.",
-   "sources": [
-    "https://en.coin-turk.com/grayscale-says-algorand-and-stellar-lead-quantum-readiness-in-latest-blockchain-assessment/",
-    "https://thecryptobasic.com/2026/12/15/algorand-briefly-retakes-0-10-as-12-4-million-algo-trade-on-binance-in-one-hour/",
-    "https://coinstats.app/news/d883573405eb6382525ac1bc766071064303785f9c9372cf75e51a446f70e395_Algorand-Is-Up-27-While-Bitcoin-Sinks-What-the-Session-Actually-Shows/"
-   ]
-  },
-  "PONS": {
-   "verdict": "Weak case.",
-   "note": "PONS is about $0.137, up 15% in 7 days, after Robinhood Crypto opened spot trading on 10 December. The business is shrinking: launchpad fees fell from $137M in September to $4.6M in November, and protocol revenue from $23.4M to about $0.67M, which leaves less for buybacks. I found no unlock schedule. Main risks: V2 was still unaudited in late November, the market cap is only about $91M, and the coin moves about 2.4 times bitcoin, so a market drop would hit it hard.",
-   "sources": [
-    "https://coinmarketcap.com/cmc-ai/pons/latest-updates/",
-    "https://en.cryptonomist.ch/2026/12/11/robinhood-pons-token/"
+    "https://defillama.com/unlocks/venice"
    ]
   }
  }
