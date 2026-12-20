@@ -65,3 +65,7 @@
 {"ts": 1797666558, "coin": "xyz:GOOGL", "event": "added to long", "value": 209800, "lev": 3, "change_pct": 136}
 {"ts": 1797666558, "coin": "SOL", "event": "closed short", "value": 688676, "lev": 3}
 {"ts": 1797666558, "coin": "xyz:MSTR", "event": "closed short", "value": 1777585, "lev": 5}
+{"ts": 1797752955, "coin": "BTC", "event": "added to short", "value": 5112433, "lev": 3, "change_pct": 51}
+{"ts": 1797752955, "coin": "ETH", "event": "closed long", "value": 3426303, "lev": 3}
+{"ts": 1797752955, "coin": "TRUMP", "event": "closed short", "value": 40195, "lev": 3}
+{"ts": 1797752955, "coin": "xyz:GOOGL", "event": "closed long", "value": 209800, "lev": 3}
