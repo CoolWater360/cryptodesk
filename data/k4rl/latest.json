@@ -1,26 +1,103 @@
 {
- "ts": 1797752955,
+ "ts": 1797839364,
  "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
- "equity": 1733569,
- "usdc_spot_included": 1733569,
+ "equity": 1803139,
+ "usdc_spot_included": 1803135,
  "positions": {
   "BTC": {
    "coin": "BTC",
    "side": "short",
-   "size": 109.75125,
-   "value": 5112433,
-   "margin": 1733569,
+   "size": 107.56721,
+   "value": 4943789,
+   "margin": 1766525,
    "lev": 3,
    "entry": 46803.7,
-   "upnl": 24338,
+   "upnl": 90760,
    "market": "crypto"
+  },
+  "SUI": {
+   "coin": "SUI",
+   "side": "short",
+   "size": 16852.2,
+   "value": 9801,
+   "margin": 5191,
+   "lev": 2,
+   "entry": 0.59336,
+   "upnl": 198,
+   "market": "crypto"
+  },
+  "XRP": {
+   "coin": "XRP",
+   "side": "short",
+   "size": 12067.0,
+   "value": 9288,
+   "margin": 4852,
+   "lev": 2,
+   "entry": 0.781561,
+   "upnl": 143,
+   "market": "crypto"
+  },
+  "ONDO": {
+   "coin": "ONDO",
+   "side": "short",
+   "size": 49697.0,
+   "value": 9169,
+   "margin": 5795,
+   "lev": 2,
+   "entry": 0.201112,
+   "upnl": 826,
+   "market": "crypto"
+  },
+  "VVV": {
+   "coin": "VVV",
+   "side": "short",
+   "size": 308.8,
+   "value": 9413,
+   "margin": 5583,
+   "lev": 2,
+   "entry": 32.3491,
+   "upnl": 577,
+   "market": "crypto"
+  },
+  "LIT": {
+   "coin": "LIT",
+   "side": "short",
+   "size": 3861.0,
+   "value": 9549,
+   "margin": 5443,
+   "lev": 2,
+   "entry": 2.588789,
+   "upnl": 446,
+   "market": "crypto"
+  },
+  "XMR": {
+   "coin": "XMR",
+   "side": "short",
+   "size": 26.709,
+   "value": 9878,
+   "margin": 5115,
+   "lev": 2,
+   "entry": 374.201,
+   "upnl": 117,
+   "market": "crypto"
+  },
+  "xyz:BE": {
+   "coin": "xyz:BE",
+   "side": "short",
+   "size": 46.83,
+   "value": 10203,
+   "margin": 4634,
+   "lev": 2,
+   "entry": 211.247,
+   "upnl": -311,
+   "market": "xyz"
   }
  },
  "summary_30d": {
-  "realised_30d": 2070610,
-  "fees_30d": 89119,
-  "fills_30d": 2850,
-  "closing_fills_30d": 1094,
+  "realised_30d": 2074076,
+  "fees_30d": 89198,
+  "fills_30d": 2852,
+  "closing_fills_30d": 1095,
   "win_rate_closes": 0.45,
   "best": [
    [
@@ -29,7 +106,7 @@
    ],
    [
     "BTC",
-    813645
+    814318
    ],
    [
     "SOL",
@@ -47,7 +124,7 @@
   "worst": [
    [
     "HYPE",
-    -38438
+    -35645
    ],
    [
     "xyz:XYZ100",
