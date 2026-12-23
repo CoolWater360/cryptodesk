@@ -82,3 +82,14 @@
 {"ts": 1797925768, "coin": "xyz:BE", "event": "added to short", "value": 14070, "lev": 2, "change_pct": 51}
 {"ts": 1797925768, "coin": "io:PRL", "event": "opened short", "value": 14845, "lev": 3}
 {"ts": 1797925768, "coin": "ONDO", "event": "closed short", "value": 9169, "lev": 2}
+{"ts": 1798012155, "coin": "BTC", "event": "closed short", "value": 4637330, "lev": 3}
+{"ts": 1798012155, "coin": "SUI", "event": "closed short", "value": 9266, "lev": 2}
+{"ts": 1798012155, "coin": "XRP", "event": "closed short", "value": 8944, "lev": 2}
+{"ts": 1798012155, "coin": "TRUMP", "event": "closed short", "value": 10635, "lev": 3}
+{"ts": 1798012155, "coin": "VVV", "event": "closed short", "value": 8974, "lev": 2}
+{"ts": 1798012155, "coin": "LIT", "event": "closed short", "value": 8766, "lev": 2}
+{"ts": 1798012155, "coin": "XMR", "event": "closed short", "value": 9817, "lev": 2}
+{"ts": 1798012155, "coin": "xyz:AMD", "event": "closed short", "value": 14484, "lev": 3}
+{"ts": 1798012155, "coin": "xyz:MSTR", "event": "closed short", "value": 190038, "lev": 3}
+{"ts": 1798012155, "coin": "xyz:BE", "event": "closed short", "value": 14070, "lev": 2}
+{"ts": 1798012155, "coin": "io:PRL", "event": "closed short", "value": 14845, "lev": 3}

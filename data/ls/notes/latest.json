@@ -1,60 +1,57 @@
 {
- "date": "2026-12-22",
- "market": "Bitcoin was about $44,900 at this morning's screen run, up 1.4% in 7 days but down 27% in 30 days, and below both its 20-day and 50-day averages. It slipped from about $46,500 on 20 December and now sits just above the first support near $44,000, with this month's low near $42,500 below that; resistance is the 20-day average near $47,950 and then $50,000 to $52,000. US spot bitcoin ETFs lost about $1.15B over six sessions to 17 December before a $12.6M inflow on 18 December, and the Fear and Greed index was 13 on 20 December. Only 15% of the screen's coins are in uptrends, so the regime stays risk-off. Next up: US November PCE inflation and final third-quarter GDP on 23 December after the Fed's 25 basis point hike on 9 December, an early US close on 24 December, and about $10B of Deribit bitcoin options expiring on 25 December, with holiday liquidity thin.",
+ "date": "2026-12-23",
+ "market": "Bitcoin was about $47,400 at this morning's screen run, up 7.7% in 7 days but down 23% in 30 days, and still below its 20-day and 50-day averages. The bounce started on 18 to 19 December, when US spot bitcoin ETFs broke a six-session, $1.15B outflow streak and about $172M of BTC shorts were liquidated after the Bank of Japan raised rates to 1.50%. Resistance sits at the 20-day average near $47,950 and the 13 December high near $48,700; support is $44,000, then the 16 December low near $42,450. Only 14% of the screen's coins are in uptrends, so the regime stays risk-off. Today at 8:30am ET come US November PCE inflation (October core was 3.3%) and the final third-quarter GDP figure, after the Fed's hike to 4.00-4.25% on 9 December; CME settles December bitcoin futures and options on 24 December, about $10B of Deribit options expire on 25 December, and holiday liquidity is thin.",
  "market_sources": [
+  "https://news.bitcoin.com/market-updates/bitcoins-weekend-price-rally-above-47k-masks-mounting-christmas-selling-pressure/",
   "https://www.bbntimes.com/financial/bitcoin-price-today-btc-holds-near-46-500-as-etf-outflows-pause-and-extreme-fear-lingers-before-christmas",
-  "https://www.thecoinrepublic.com/2026/12/20/5-key-events-that-could-shake-the-crypto-market-this-christmas/",
-  "https://coinidol.com/crypto-week-pce-inflation"
+  "https://www.thecoinrepublic.com/2026/12/20/5-key-events-that-could-shake-the-crypto-market-this-christmas/"
  ],
  "coins": {
-  "NEAR": {
-   "verdict": "Weak case.",
-   "note": "NEAR is about $2.09, down 10% in 7 days and 30% in 30 days, well below its 20-day and 50-day averages. It has no token unlock in the next 30 days and today's search found no bad news about NEAR itself; nodes needed two quick security releases on 19 and 20 December. Usage argues against the short: NEAR Intents swaps passed $1B in a week (about $170M a day) per a 19 December post, the buyback wallet held 2.83M NEAR on 14 December, and Ondo's USDY went live on NEAR.com on 20 December. Main risk: a bounce with bitcoin or on buybacks; the stop is 18% away.",
+  "ZRO": {
+   "verdict": "Supports the short.",
+   "note": "ZRO is about $0.622, down 5% in 7 days and 46% in 30 days, well below its 20-day and 50-day averages. DefiLlama lists 23.6M ZRO unlocking on 19 January, about 3.6% of the 655M circulating supply. On 18 December USD.AI said it will move more than $1B of assets off LayerZero to Chainlink after a security review, and the desk's data shows only about $134K of revenue in 30 days against a $406M market cap. Main risk: on 18 December LayerZero said it will drop the quorum rule that sank four fee-switch votes, and a passed fee switch would fund ZRO burns; the Foundation's 100M staked ZRO also stays locked until 31 March, so a squeeze is possible.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/",
-    "https://coinranking.com/news/near-votes-december-14-letting-smart-contracts-accept-calls"
+    "https://defillama.com/unlocks/layerzero",
+    "https://coinmarketcap.com/cmc-ai/layerzero/latest-updates/",
+    "https://cryptobriefing.com/layerzero-governance-zero-blockchain-hard-fork/",
+    "https://crypto-economy.com/layerzero-foundation-completes-100m-zro-stake-as-token-price-falls/"
    ]
   },
   "ONDO": {
    "verdict": "Supports the short.",
-   "note": "ONDO is about $0.152, down 24% in 7 days and 46% in 30 days. On 18 to 20 December a Delaware court ruled that the late founder's mother, Kathleen Allman, validly made herself CEO and removed Ian De Bode, and ONDO fell about 14% in a day; De Bode stays acting CEO under an interim order, and both sides go to trial in late January. DefiLlama lists 918M ONDO unlocking on 17 January, about 18.9% of the 4.87B circulating supply (CoinMarketCap shows a larger 1.71B estimate). The desk's data shows only about $58K of revenue over 30 days against a $740M market cap. Main risk: a settlement or new tokenized-stock deals (Hanwha on 14 December, Cboe talks) spark a squeeze; the stop is 22% away.",
+   "note": "ONDO is about $0.157, down 21% in 7 days and 46% in 30 days, and open interest rose 45% in a week as it fell. The leadership fight is unresolved: a Delaware court ruled on 18 December that the late founder's mother validly made herself CEO, Ian De Bode stays acting CEO under an interim order, and trial is set for late January; reports say the estate may owe more than $500M in tax, much of it held in ONDO, though no sale is confirmed. A large unlock is due around 17 January, estimated at 918M to 1.71B ONDO (19% or more of supply), and the desk shows only about $64K of revenue in 30 days. Main risk: crowded shorts and a settlement or a live Cboe or Hanwha deal could spark a sharp squeeze; the stop is 23% away.",
    "sources": [
-    "https://primexbt.com/news/delaware-court-rules-ondo-founders-mother-validly-appointed-herself-ceo-ondo-fal/",
-    "https://defillama.com/unlocks/ondo-finance",
     "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/"
    ]
   },
   "XPL": {
-   "verdict": "Supports the short.",
-   "note": "XPL is about $0.0224, down 5% in 7 days and 50% in 30 days. About 227.8M XPL is scheduled to unlock on 25 December (88.9M ecosystem, 69.4M investors, 69.4M team), about 4.6% of the roughly 4.97B circulating supply; the same size released on 25 November, when the price fell. On 14 December Aave's risk provider proposed cutting the USDe cap on Plasma after USDe supplied there fell 59% in 30 days. Main risk: the unlock is three days away and widely known, and card spending on the chain rose 54% in November to $76.6M, so a sell-the-news bounce is possible.",
+   "verdict": "Weak case.",
+   "note": "XPL is about $0.0237, up 2% in 7 days but down 48% in 30 days. The 25 December unlock is now listed by DefiLlama as 88.9M XPL for ecosystem and growth, about 1.8% of the 4.99B circulating supply; an earlier report put the full release at 227.8M including team and investor tranches, so the size is unclear. The price has stopped falling over the past week while the unlock is widely known. Main risk: a sell-the-news bounce after 25 December, with the short already well down from its highs; the stop is 22% away.",
    "sources": [
-    "https://coinranking.com/news/plasma-releases-227-78-million-xpl-team-investors-ecosystem",
-    "https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/",
-    "https://coinidol.com/crypto-week-pce-inflation"
+    "https://defillama.com/unlocks/plasma"
    ]
   },
   "STRK": {
    "verdict": "Weak case.",
-   "note": "STRK is about $0.0485, up 11% in 7 days and 54% in 30 days, driven by StarkWare's plan for a quantum-resistant chain of its own: early code came out on 9 December, a public testnet is due around 18 January and mainnet is targeted for the first quarter of 2027. Funding on Hyperliquid is about -22% a year, so shorts are paying, which helps a long. Against it, up to 127M STRK (about 1.6% of circulating supply) unlocks on 15 January, the L1 code is unaudited, no binding governance vote has been held, and some validators have stopped because rewards do not cover costs. Main risk: the news is largely priced in and the stop is 31% away; the desk does not trade longs outright.",
+   "note": "STRK is about $0.0567, up 46% in 7 days and 79% in 30 days on StarkWare's plan for its own quantum-resistant chain, with a public testnet due around mid-January and mainnet targeted for the first quarter of 2027. On 18 December the Foundation raised its validator offer to 10M STRK per selected validator, which helps the staking side. Against it, monthly investor and contributor unlocks of up to 127M STRK start on 15 January, no binding governance vote on the new chain has been held, and open interest jumped 33% in a day while funding turned to about +10% a year, so longs are now paying. Main risk: a late, crowded rally that reverses hard; the stop is 26% away and the desk does not trade longs outright.",
    "sources": [
-    "https://cryptobriefing.com/starknet-l1-testnet-40-days-strk",
-    "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/"
+    "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
+    "https://www.kucoin.com/blog/strk-surges-over-40-as-starknet-unveils-quantum-resistant-l1-plans-and-adds-nikita-bier"
    ]
   },
   "VVV": {
    "verdict": "Supports the long.",
-   "note": "VVV is about $29.06, up 26% in 7 days and 9% in 30 days while the market fell. Yearly issuance drops from 2M to 1.8M VVV on 5 January, then to 1.5M on 5 February and 1M on 5 March, and today's search found no token unlock in the next 30 days; the desk's data shows about $1.5M of revenue in 30 days, with a buy-and-burn running. Main risk: the 26 November claims that 14 of 18 'private' image models sent requests to outside providers knocked the price down more than 15%, and a wallet possibly linked to the founder moved about $2.25M of VVV to Coinbase then; funding is about +11% a year, so longs are paying.",
+   "note": "VVV is about $30.19, up 22% in 7 days and 23% in 30 days while the market fell. Yearly issuance falls from 2M to 1.8M VVV on 5 January, then to 1.5M on 5 February and 1M on 5 March, and no token unlock was found in the next 30 days; team vesting is expected to end on 27 January. On 17 December Venice bought Lithos Computer and named a new CTO, and the desk shows about $1.5M of revenue in 30 days with a buy-and-burn running. Main risk: Upbit flagged unusual volume and deposits on 22 December, which often comes before selling, and the November privacy claims still hang over it; longs pay about 11% a year in funding.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
-    "https://pro.edgex.exchange/news/article/venice-token-vvv-price-privacy-allegations"
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates"
    ]
   },
-  "WLD": {
+  "ALGO": {
    "verdict": "Weak case.",
-   "note": "WLD is about $0.241, up 29% in 7 days but only 2% in 30 days, still below its 50-day average. It jumped about 16% on 19 December, partly on short liquidations, then fell 6.6% on 20 December after failing to hold $0.255; dYdX closed its WLD perpetual market on 18 December. About 3.18M WLD unlocks every day, roughly 98.6M over the next 30 days, about 2.6% of the circulating supply, which is a steady seller. Main risk: the bounce came from short covering rather than new demand, and funding is still about -17.5% a year.",
+   "note": "ALGO is about $0.107, up 11% in 7 days and 31% in 30 days, riding the quantum-security theme: it jumped 19% on 3 December, reported more than 6M quantum-resistant signed transactions on 17 December, and plans new signature types in early 2027. No token unlock was found for the next 30 days. Against it, open interest fell 15% in a week, so the move is not drawing new money, and on 22 December Folks Finance, a main Algorand lending app, paused new borrowing after checks flagged pool issues. Main risk: the theme fades as most of the roadmap is still planned; the stop is 19% away and the desk does not trade longs outright.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/worldcoin-org/latest-updates",
-    "https://www.coinglass.com/currencies/WLD/vesting"
+    "https://coinmarketcap.com/cmc-ai/algorand/latest-updates",
+    "https://www.hokanews.com/2026/12/algorand-algo-rallies-19-as-traders.html"
    ]
   }
  }

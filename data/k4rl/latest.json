@@ -1,163 +1,45 @@
 {
- "ts": 1797925768,
+ "ts": 1798012155,
  "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
- "equity": 1926597,
- "usdc_spot_included": 1926805,
- "positions": {
-  "BTC": {
-   "coin": "BTC",
-   "side": "short",
-   "size": 103.31811,
-   "value": 4637330,
-   "margin": 1808700,
-   "lev": 3,
-   "entry": 46803.7,
-   "upnl": 198345,
-   "market": "crypto"
-  },
-  "SUI": {
-   "coin": "SUI",
-   "side": "short",
-   "size": 16852.2,
-   "value": 9266,
-   "margin": 5727,
-   "lev": 2,
-   "entry": 0.59336,
-   "upnl": 734,
-   "market": "crypto"
-  },
-  "XRP": {
-   "coin": "XRP",
-   "side": "short",
-   "size": 12067.0,
-   "value": 8944,
-   "margin": 5198,
-   "lev": 2,
-   "entry": 0.781561,
-   "upnl": 487,
-   "market": "crypto"
-  },
-  "TRUMP": {
-   "coin": "TRUMP",
-   "side": "short",
-   "size": 15128.2,
-   "value": 10635,
-   "margin": 4003,
-   "lev": 3,
-   "entry": 0.72747,
-   "upnl": 371,
-   "market": "crypto"
-  },
-  "VVV": {
-   "coin": "VVV",
-   "side": "short",
-   "size": 308.8,
-   "value": 8974,
-   "margin": 6025,
-   "lev": 2,
-   "entry": 32.3491,
-   "upnl": 1015,
-   "market": "crypto"
-  },
-  "LIT": {
-   "coin": "LIT",
-   "side": "short",
-   "size": 3861.0,
-   "value": 8766,
-   "margin": 6229,
-   "lev": 2,
-   "entry": 2.588789,
-   "upnl": 1230,
-   "market": "crypto"
-  },
-  "XMR": {
-   "coin": "XMR",
-   "side": "short",
-   "size": 26.709,
-   "value": 9817,
-   "margin": 5179,
-   "lev": 2,
-   "entry": 374.201,
-   "upnl": 178,
-   "market": "crypto"
-  },
-  "xyz:AMD": {
-   "coin": "xyz:AMD",
-   "side": "short",
-   "size": 30.025,
-   "value": 14484,
-   "margin": 5520,
-   "lev": 3,
-   "entry": 499.832,
-   "upnl": 523,
-   "market": "xyz"
-  },
-  "xyz:MSTR": {
-   "coin": "xyz:MSTR",
-   "side": "short",
-   "size": 3287.455,
-   "value": 190038,
-   "margin": 66604,
-   "lev": 3,
-   "entry": 58.594,
-   "upnl": 2589,
-   "market": "xyz"
-  },
-  "xyz:BE": {
-   "coin": "xyz:BE",
-   "side": "short",
-   "size": 70.51,
-   "value": 14070,
-   "margin": 8264,
-   "lev": 2,
-   "entry": 211.1875,
-   "upnl": 821,
-   "market": "xyz"
-  },
-  "io:PRL": {
-   "coin": "io:PRL",
-   "side": "short",
-   "size": 10212.9,
-   "value": 14845,
-   "margin": 5150,
-   "lev": 3,
-   "entry": 1.45878,
-   "upnl": 53,
-   "market": "io"
-  }
- },
+ "equity": 0,
+ "usdc_spot_included": 0,
+ "positions": {},
  "summary_30d": {
-  "realised_30d": 2083450,
-  "fees_30d": 89637,
-  "fills_30d": 2903,
-  "closing_fills_30d": 1099,
-  "win_rate_closes": 0.45,
+  "realised_30d": 1749857,
+  "fees_30d": 101296,
+  "fills_30d": 3251,
+  "closing_fills_30d": 1244,
+  "win_rate_closes": 0.44,
   "best": [
    [
     "xyz:MSTR",
-    1049491
+    1029607
    ],
    [
     "BTC",
-    821690
+    851578
    ],
    [
     "SOL",
-    123658
-   ],
-   [
-    "ZEC",
-    84653
+    118475
    ],
    [
     "WLFI",
-    34790
+    34217
+   ],
+   [
+    "xyz:NBIS",
+    31160
    ]
   ],
   "worst": [
    [
+    "ZEC",
+    -251683
+   ],
+   [
     "HYPE",
-    -35645
+    -36295
    ],
    [
     "xyz:XYZ100",
@@ -165,15 +47,11 @@
    ],
    [
     "xyz:BE",
-    -14184
+    -14205
    ],
    [
     "VVV",
-    -12253
-   ],
-   [
-    "xyz:AMD",
-    -6964
+    -11739
    ]
   ]
  }
