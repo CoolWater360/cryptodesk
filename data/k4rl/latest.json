@@ -1,15 +1,49 @@
 {
- "ts": 1798012155,
+ "ts": 1798098555,
  "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
- "equity": 0,
- "usdc_spot_included": 0,
- "positions": {},
+ "equity": 156841,
+ "usdc_spot_included": 156911,
+ "positions": {
+  "BTC": {
+   "coin": "BTC",
+   "side": "short",
+   "size": 2.65517,
+   "value": 127095,
+   "margin": 39472,
+   "lev": 3,
+   "entry": 47072.5,
+   "upnl": -2109,
+   "market": "crypto"
+  },
+  "ETH": {
+   "coin": "ETH",
+   "side": "long",
+   "size": 153.7355,
+   "value": 238828,
+   "margin": 81947,
+   "lev": 3,
+   "entry": 1528.59,
+   "upnl": 3829,
+   "market": "crypto"
+  },
+  "SOL": {
+   "coin": "SOL",
+   "side": "short",
+   "size": 1858.86,
+   "value": 111151,
+   "margin": 35421,
+   "lev": 3,
+   "entry": 59.1647,
+   "upnl": -1172,
+   "market": "crypto"
+  }
+ },
  "summary_30d": {
-  "realised_30d": 1749857,
-  "fees_30d": 101296,
-  "fills_30d": 3251,
-  "closing_fills_30d": 1244,
-  "win_rate_closes": 0.44,
+  "realised_30d": 1738093,
+  "fees_30d": 101813,
+  "fills_30d": 3293,
+  "closing_fills_30d": 1269,
+  "win_rate_closes": 0.43,
   "best": [
    [
     "xyz:MSTR",
@@ -35,7 +69,7 @@
   "worst": [
    [
     "ZEC",
-    -251683
+    -263447
    ],
    [
     "HYPE",
