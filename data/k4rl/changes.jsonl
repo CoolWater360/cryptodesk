@@ -93,3 +93,12 @@
 {"ts": 1798012155, "coin": "xyz:MSTR", "event": "closed short", "value": 190038, "lev": 3}
 {"ts": 1798012155, "coin": "xyz:BE", "event": "closed short", "value": 14070, "lev": 2}
 {"ts": 1798012155, "coin": "io:PRL", "event": "closed short", "value": 14845, "lev": 3}
+{"ts": 1798184963, "coin": "SUI", "event": "opened short", "value": 9959, "lev": 2}
+{"ts": 1798184963, "coin": "XRP", "event": "opened short", "value": 9982, "lev": 2}
+{"ts": 1798184963, "coin": "STRK", "event": "opened short", "value": 9973, "lev": 2}
+{"ts": 1798184963, "coin": "PUMP", "event": "opened short", "value": 10206, "lev": 2}
+{"ts": 1798184963, "coin": "xyz:MSTR", "event": "opened short", "value": 101820, "lev": 3}
+{"ts": 1798184963, "coin": "xyz:BE", "event": "opened short", "value": 9764, "lev": 2}
+{"ts": 1798184963, "coin": "BTC", "event": "closed short", "value": 127095, "lev": 3}
+{"ts": 1798184963, "coin": "ETH", "event": "closed long", "value": 238828, "lev": 3}
+{"ts": 1798184963, "coin": "SOL", "event": "closed short", "value": 111151, "lev": 3}

@@ -1,48 +1,81 @@
 {
- "ts": 1798098555,
+ "ts": 1798184963,
  "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
- "equity": 156841,
- "usdc_spot_included": 156911,
+ "equity": 56573,
+ "usdc_spot_included": 144248,
  "positions": {
-  "BTC": {
-   "coin": "BTC",
+  "SUI": {
+   "coin": "SUI",
    "side": "short",
-   "size": 2.65517,
-   "value": 127095,
-   "margin": 39472,
-   "lev": 3,
-   "entry": 47072.5,
-   "upnl": -2109,
+   "size": 16956.2,
+   "value": 9959,
+   "margin": 4980,
+   "lev": 2,
+   "entry": 0.58926,
+   "upnl": 32,
    "market": "crypto"
   },
-  "ETH": {
-   "coin": "ETH",
-   "side": "long",
-   "size": 153.7355,
-   "value": 238828,
-   "margin": 81947,
-   "lev": 3,
-   "entry": 1528.59,
-   "upnl": 3829,
+  "XRP": {
+   "coin": "XRP",
+   "side": "short",
+   "size": 12258.0,
+   "value": 9982,
+   "margin": 4991,
+   "lev": 2,
+   "entry": 0.815247,
+   "upnl": 11,
    "market": "crypto"
   },
-  "SOL": {
-   "coin": "SOL",
+  "STRK": {
+   "coin": "STRK",
    "side": "short",
-   "size": 1858.86,
-   "value": 111151,
-   "margin": 35421,
-   "lev": 3,
-   "entry": 59.1647,
-   "upnl": -1172,
+   "size": 156006.1,
+   "value": 9973,
+   "margin": 4987,
+   "lev": 2,
+   "entry": 0.06404,
+   "upnl": 19,
    "market": "crypto"
+  },
+  "PUMP": {
+   "coin": "PUMP",
+   "side": "short",
+   "size": 3276539.0,
+   "value": 10206,
+   "margin": 5103,
+   "lev": 2,
+   "entry": 0.003052,
+   "upnl": -204,
+   "market": "crypto"
+  },
+  "xyz:MSTR": {
+   "coin": "xyz:MSTR",
+   "side": "short",
+   "size": 1539.723,
+   "value": 101820,
+   "margin": 30807,
+   "lev": 3,
+   "entry": 64.598,
+   "upnl": -2357,
+   "market": "xyz"
+  },
+  "xyz:BE": {
+   "coin": "xyz:BE",
+   "side": "short",
+   "size": 46.18,
+   "value": 9764,
+   "margin": 5235,
+   "lev": 2,
+   "entry": 216.522,
+   "upnl": 235,
+   "market": "xyz"
   }
  },
  "summary_30d": {
-  "realised_30d": 1738093,
-  "fees_30d": 101813,
-  "fills_30d": 3293,
-  "closing_fills_30d": 1269,
+  "realised_30d": 1728695,
+  "fees_30d": 101364,
+  "fills_30d": 3310,
+  "closing_fills_30d": 1277,
   "win_rate_closes": 0.43,
   "best": [
    [
@@ -51,11 +84,11 @@
    ],
    [
     "BTC",
-    851578
+    842055
    ],
    [
     "SOL",
-    118475
+    114293
    ],
    [
     "WLFI",
@@ -69,7 +102,7 @@
   "worst": [
    [
     "ZEC",
-    -263447
+    -264502
    ],
    [
     "HYPE",

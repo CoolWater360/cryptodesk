@@ -1,58 +1,59 @@
 {
- "date": "2026-12-24",
- "market": "Bitcoin was about $47,840 at this morning's screen run, up 6.7% in 7 days but down 20% in 30 days, and still below its 20-day average near $48,400 and its 50-day near $56,000. Spot bitcoin ETFs lost about $902M in the week to 18 December, took in $12.6M on 18 December, then lost another $217M on 21 December, so the bounce from the 16 December low of $42,478 has not drawn steady fund buying. Resistance is the 20-day average, then the December high near $51,100; support is about $44,500, then $42,478. November PCE inflation and the final third-quarter GDP figure were due on 23 December, but I did not find a report on the results. Today CME bitcoin options expire and US stocks close at 1pm ET; about $12.4B of bitcoin options expire at 08:00 UTC on 25 December, when US ETFs are shut and liquidity is thin. Only 23% of the screen's coins are in uptrends, so the regime stays risk-off.",
+ "date": "2026-12-25",
+ "market": "Bitcoin was about $49,600 at this morning's screen run, up 8.5% in 7 days but down 18% in 30 days; it is back above its 20-day average but still below its 50-day. The jump came late on 22 December, from $45,395 to $49,474 in three hours, with no single news trigger: short covering and hedging ahead of the 25 December options expiry did most of the work. About $12.1B of bitcoin options expired at 08:00 UTC today, with combined max pain near $58,000, and US ETFs are shut for Christmas, so liquidity is thin. Fund demand is still weak: spot bitcoin ETFs lost about $77M on 22 December. November core PCE inflation came in at 3.4% a year on 23 December, the highest since 2023, after the Fed raised rates to 4.00%-4.25% on 9 December; FOMC minutes are due 30 December and the next decision is 27 January. Only 26% of the screen's coins are in uptrends, so the regime stays risk-off; resistance is $49,500 then $50,000, support about $47,700 then $46,400.",
  "market_sources": [
-  "https://bitcoinworld.co.in/bitcoin-slips-under-47000-as-pce-and-12-37b-options-expiry-loom/",
-  "https://www.bbntimes.com/financial/bitcoin-price-today-btc-45000-etf-outflows-pce",
-  "https://www.bittime.com/en/blog/kalender-crypto-21-27-desember-2026"
+  "https://investinglive.com/cryptocurrency/why-is-bitcoin-rising-today-inside-the-4-000-rally-ahead-of-a-12-billion-options-expiry/",
+  "https://financefeeds.com/bitcoin-options-about-12-billion-expires-on-christmas-day-at-0800-utc/",
+  "https://financefeeds.com/crypto-etfs-record-105-2-million-in-outflows-as-bitcoin-and-ethereum-funds-face-withdrawals/",
+  "https://stockanalysis.com/news/us-pce-inflation-november-2026/",
+  "https://www.digitaltoday.co.kr/en/view/143381/bitcoin-eyes-50000-test-christmas-options-expiry-in-focus"
  ],
  "coins": {
   "ZRO": {
    "verdict": "Supports the short.",
-   "note": "ZRO is about $0.627, down 3% in 7 days and 40% in 30 days, with open interest up 10% in a week. Apps keep leaving: USD.AI said on 18 December it will move more than $1B of assets to Chainlink, and ApeChain opened a migration app on 21 December, with LayerZero support ending 30 January. DefiLlama lists 23.6M ZRO unlocking on 19 January, 3.6% of circulating supply, and a post on 23 December flagged $1.33M of ZRO sent to Wintermute from a wallet said to be linked to LayerZero partners (not confirmed). Main risk: the next fee-switch vote drops the quorum rule that sank four earlier votes, and a pass would fund ZRO burns.",
+   "note": "ZRO is about $0.651, down 4% in 7 days and 37% in 30 days, with open interest up 9% in a week. Apps keep moving to Chainlink: USD.AI said on 18 December it will move more than $1B, and ApeChain opened a migration app on 21 December, with LayerZero support ending 30 January. On 23 December a wallet linked to LayerZero sent about $1.33M of ZRO to Wintermute, which may or may not be a sale; the next monthly unlock is expected around 20 January, but I could not confirm its size today. Main risk: LayerZero plans a fee-switch vote with no minimum turnout (an off-chain staked tally now, on-chain after the 31 March hard fork), and a pass would fund ZRO burns; the coin also bounced 7% on 24 December.",
    "sources": [
     "https://coinmarketcap.com/cmc-ai/layerzero/latest-updates/",
-    "https://defillama.com/unlocks/layerzero"
+    "https://cryptobriefing.com/layerzero-governance-zero-blockchain-hard-fork/"
+   ]
+  },
+  "NEAR": {
+   "verdict": "Supports the short.",
+   "note": "NEAR is about $2.26, down 4% in 7 days and 26% in 30 days, and the desk shows about $2.1M of revenue in 30 days against a $3.0B market cap. A denial-of-service attack on validators slowed block production on 18-19 December; NEAR One shipped two 'Code Red' patches on 19 and 20 December, and no funds were lost. There is no cliff unlock, but ongoing staking issuance still outweighs buybacks, and a lower issuance cap ratified in November still needs validator adoption. Main risk: the agent-payments story (NEAR Intents' spec merged into x402 on 21 December) could still spark a sharp short-covering rally, and funding is mildly positive rather than stretched.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/",
+    "https://www.coingabbar.com/en/near-dos-attack"
    ]
   },
   "ONDO": {
    "verdict": "Supports the short.",
-   "note": "ONDO is about $0.166, down 19% in 7 days and 40% in 30 days, while open interest rose 44% in a week. The leadership fight goes on: a Delaware court upheld Kathleen Allman's self-appointment as CEO on 18 December, Ian De Bode still runs daily operations under an earlier order, trial is due in January, and on 22 December Allman said the board should look for a permanent CEO. A large unlock is expected around 17 to 18 January, estimated at 918M to 1.71B ONDO, and the desk shows only about $70K of revenue in 30 days. Main risk: the short is crowded after a steep fall, and any settlement of the leadership dispute could force a sharp squeeze.",
+   "note": "ONDO is about $0.163, down 25% in 7 days and 42% in 30 days, and the desk shows only about $76K of revenue in 30 days. DefiLlama lists 918M ONDO unlocking on 17 January, 18.9% of circulating supply, for protocol development and private sales; some reports put it as high as 1.71B. The leadership fight goes on: a Delaware court upheld Kathleen Allman as CEO on 18 December, Ian De Bode still runs daily operations, and trial is due in January; a Japanese ETF tokenization deal on 23 December is only exploratory. Main risk: the short is crowded, with shorts paying about 37% a year in funding after a steep fall, and a settlement of the dispute could force a squeeze; the stop is 21% away.",
    "sources": [
+    "https://defillama.com/unlocks/ondo-finance",
     "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/"
-   ]
-  },
-  "XPL": {
-   "verdict": "Weak case.",
-   "note": "XPL is about $0.0252, up 2% in 7 days but down 43% in 30 days. Tokenomist now puts tomorrow's 25 December unlock at 227.8M XPL, 4.6% of released supply: 88.9M for ecosystem and growth, 69.4M for the team and 69.4M for investors; monthly releases run through 2028. I found no fresh usage or revenue figures for Plasma. Main risk: the unlock is widely known and the price has held flat for a week, so a sell-the-news bounce is possible; the stop is 20% away.",
-   "sources": [
-    "https://tokenomist.ai/research/weekly-unlock-digest-dec-21-27-2026-5-97m-xpl-unlock-leads-christmas-week-2",
-    "https://beincrypto.com/token-unlocks-fourth-week-of-december-2026/"
-   ]
-  },
-  "VVV": {
-   "verdict": "Supports the long.",
-   "note": "VVV is about $33.37, up 28% in 7 days and 35% in 30 days while the market fell. DefiLlama shows no cliff unlock ahead, but about 71,900 VVV a week still vests to the team, about 7.6% of the 49.7M circulating supply a year, or about $2.4M a week at today's price against about $1.6M of desk revenue in 30 days. A community tracker counted a record 24,630 new paid subscriptions in the week to 21 December, each of which triggers a buy-and-burn. Main risk: Upbit flagged unusual volume and deposits on 22 December, which often comes before selling, and longs pay about 11% a year in funding.",
-   "sources": [
-    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
-    "https://defillama.com/unlocks/venice"
    ]
   },
   "STRK": {
    "verdict": "Weak case.",
-   "note": "STRK is about $0.0549, up 35% in 7 days and 83% in 30 days, and open interest is up 68% in a week. A governance vote opened on 22 December on an independent base chain that Bitcoin miners could help secure; testnet is targeted around 18 January and mainnet for the first quarter of 2027. Monthly unlocks of up to 127M STRK for investors and contributors resume on 15 January. Main risk: the same theme ran in October and STRK then fell 38% in a week around the 15 October unlock, and the new open interest is mostly leveraged longs.",
+   "note": "STRK is about $0.064, up 44% in 7 days and 105% in 30 days, and open interest is up 61% in a week. The rally rides Starknet's plan for its own quantum-resistant base chain: node code was published on 9 December, Bramble Wallet added quantum-resistant signatures on 21 December, and a poll on Bitcoin merged mining opened on 22 December; STRK rose 19% on 24 December. Monthly unlocks of up to 127M STRK, about 1.6% of circulating supply, resume on 15 January. Main risk: open interest has run ahead of spot buying, the new chain is unaudited and unbuilt, and a similar leveraged run in October reversed sharply; the desk does not trade longs outright.",
    "sources": [
     "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
-    "https://cryptobriefing.com/starknet-l1-testnet-40-days-strk",
-    "https://cryptobriefing.com/starknet-strk-token-plunges-defi-downturn/"
+    "https://cryptobriefing.com/starknet-strk-token-jumps-50-percent"
+   ]
+  },
+  "VVV": {
+   "verdict": "Supports the long.",
+   "note": "VVV is about $32.55, up 15% in 7 days and 11% in 30 days while the market fell, with about $1.6M of revenue in 30 days. On 11 December Venice said it will cut yearly VVV emissions from 2M to 1M in three steps by 5 March 2027, and on 23 December a wallet linked to Arthur Hayes bought about 8,237 VVV (about $240K). Burns still cover only about a quarter to a third of new issuance, and I found no cliff unlock in the next 30 days. Main risk: the price is just under its $34.5 swing high, one whale has about $10.6M of VVV looped as collateral on Morpho, which could cascade on a drop, and longs pay about 11% a year in funding.",
+   "sources": [
+    "https://bitcoinworld.co.in/venice-token-vvv-emissions-halving/",
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates"
    ]
   },
   "ALGO": {
    "verdict": "Weak case.",
-   "note": "ALGO is about $0.111, up 8% in 7 days and 40% in 30 days on the quantum-security theme: more than 6M quantum-resistant transactions were reported on 17 December, and new signature types are planned for early 2027. No token unlock was found for the next 30 days, and in November the Foundation shelved its plan to lift the supply cap. Against it, open interest is flat over the week, so new money is not following, and Folks Finance, a main Algorand lending app, paused new borrowing on 22 December after checks flagged pool issues. Main risk: the theme fades because most of the roadmap is still only planned.",
+   "note": "ALGO is about $0.109, up 4% in 7 days and 39% in 30 days on the quantum-security theme: node v5.1.2 shipped on 14 December, and native ML-DSA and Falcon-512 accounts were announced on 19 December for early 2027. I found no token unlock in the next 30 days, and shorts pay about 20% a year in funding, which helps a long. Against it, open interest fell 4% over the week, and Folks Finance, a main Algorand lending app, paused new general-market loans on 22 December with no restart date. Main risk: the theme fades because most of the quantum work is still planned, and traders note falling volume and app fees.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/algorand/latest-updates",
-    "https://pluang.com/en/news-feed/yayasan-algorand-tunda-rencana-hapus-batas-pasokan-algorand-algo"
+    "https://coinmarketcap.com/cmc-ai/algorand/latest-updates"
    ]
   }
  }
