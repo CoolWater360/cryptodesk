@@ -108,3 +108,11 @@
 {"ts": 1798271350, "coin": "ZEC", "event": "opened short", "value": 9735, "lev": 3}
 {"ts": 1798271350, "coin": "xyz:AMD", "event": "opened short", "value": 9930, "lev": 2}
 {"ts": 1798271350, "coin": "xyz:MSTR", "event": "added to short", "value": 160692, "lev": 3, "change_pct": 60}
+{"ts": 1798357758, "coin": "SOL", "event": "added to short", "value": 203092, "lev": 3, "change_pct": 33}
+{"ts": 1798357758, "coin": "BNB", "event": "opened short", "value": 10103, "lev": 3}
+{"ts": 1798357758, "coin": "APT", "event": "opened short", "value": 10057, "lev": 2}
+{"ts": 1798357758, "coin": "DOT", "event": "opened short", "value": 10091, "lev": 3}
+{"ts": 1798357758, "coin": "ONDO", "event": "opened short", "value": 9959, "lev": 2}
+{"ts": 1798357758, "coin": "TAO", "event": "opened short", "value": 9803, "lev": 2}
+{"ts": 1798357758, "coin": "LIT", "event": "opened short", "value": 10173, "lev": 2}
+{"ts": 1798357758, "coin": "io:PRL", "event": "opened short", "value": 9863, "lev": 2}

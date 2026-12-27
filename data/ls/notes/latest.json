@@ -1,59 +1,58 @@
 {
- "date": "2026-12-26",
- "market": "Bitcoin was about $49,000 at this morning's screen run, up 4% in 7 days but down 19% in 30 days; it sits above its 20-day average and well below its 50-day (about $55,500). It hit about $49,600 on 22 December, faded to $47,000 on 23 December after November core PCE came in at 3.4%, then rose 5.9% to $49,756 on 24 December as Iran tensions eased and the US and China extended their trade truce to 10 July 2027. About $9.5-12B of bitcoin options expired at 08:00 UTC on 25 December, and US ETFs do not trade again until 28 December, so holiday liquidity is thin. Fund demand is still weak: ETFs took in only $19.8M on 23 December after about $2B of December outflows, and markets price about an 85% chance of another Fed hike on 27 January, with FOMC minutes due 30 December. Resistance is $50,000, support $47,000 then $45,000; only 26% of the screen's coins are in uptrends, so the regime stays risk-off, and the screen found no sector pairs today.",
+ "date": "2026-12-27",
+ "market": "Bitcoin was about $49,550 at this morning's screen run, up 7% in 7 days but down 17% in 30 days; it sits just above its 20-day average (about $48,800) and well below its 50-day (about $55,300). It traded between $46,800 and $50,500 over Christmas, touched $50,084 on 25 December after US spot ETFs took in $281.7M on 24 December and about $119M of shorts were forced out, then slipped back under $50,000. The backdrop is still heavy: November core inflation was 3.4%, the 10-year Treasury yield is near 5%, markets expect a Fed hike in January, and the Fear and Greed Index read 17 (extreme fear) on 25 December. US ETFs reopen on 28 December after the holiday break, so thin liquidity can exaggerate moves until then. Resistance is $50,000 then $51,100 (the 9 December high); support is $47,500 then $45,000. Only 32% of the screen's coins are in uptrends, so the regime stays risk-off and the screen found no sector pairs today.",
  "market_sources": [
-  "https://cointelegraph.com/news/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks",
-  "https://www.bbntimes.com/financial/bitcoin-price-today-btc-47000-christmas-options-expiry",
-  "https://crypto.news/bitcoin-price-10-billion-christmas-options-expiry-qcp/",
-  "https://cryptonews.net/news/bitcoin/33935938/"
+  "https://www.bbntimes.com/financial/financial-bitcoin-price-today-btc-50000-christmas-day",
+  "https://cryptobriefing.com/bitcoin-back-to-back-christmas-declines-2013/"
  ],
  "coins": {
-  "ZRO": {
-   "verdict": "Supports the short.",
-   "note": "ZRO is about $0.618, down 14% in 7 days and 45% in 30 days, and open interest fell 17% over the week; the desk shows about $213K of revenue in 30 days against a $404M market cap. Apps keep leaving for Chainlink: ApeChain opened a migration app on 21 December and USD.AI plans to move more than $1B by year-end, and a wallet said to be linked to LayerZero sent about $1.33M of ZRO to Wintermute on 23 December. The next monthly vesting is expected around 20 January 2027; I could not confirm its size. Main risk: the planned fee-switch vote with no quorum (four earlier votes failed quorum despite over 96% support) could fund buybacks and spark a squeeze after a 45% fall.",
-   "sources": [
-    "https://coinmarketcap.com/cmc-ai/layerzero/latest-updates/",
-    "https://cryptobriefing.com/layerzero-governance-zero-blockchain-hard-fork/"
-   ]
-  },
-  "XPL": {
-   "verdict": "Supports the short.",
-   "note": "XPL is about $0.0243, down 7% in 7 days and 49% in 30 days. Plasma's stablecoin supply is $757M, down 31% in 30 days and lower for six weeks in a row, and app fees of $374K in the week to 25 December were a record low. A 227.78M XPL unlock (4.6% of released supply, split among ecosystem, team and investors) was due on 25 December, and DefiLlama shows the next one, 88.89M XPL (1.7% of circulating), on 24 January 2027. Main risk: the coin is tiny ($127M market cap) and already down hard, so new product news like the 22 December MoonPay launch in Plasma One could cause a sharp bounce.",
-   "sources": [
-    "https://defillama.com/chain/Plasma",
-    "https://defillama.com/unlocks/plasma",
-    "https://tokenomist.ai/research/weekly-unlock-digest-dec-21-27-2026-5-97m-xpl-unlock-leads-christmas-week-2",
-    "https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/"
-   ]
-  },
   "NEAR": {
    "verdict": "Supports the short.",
-   "note": "NEAR is about $2.23, down 8% in 7 days and 27% in 30 days, with about $2.1M of revenue in 30 days against a $2.9B market cap. NEAR Intents handled $712M of swaps in the week to 23 December, down 23% week on week, and fees fell 31% to $1.43M; a denial-of-service attack on 18-19 December needed two emergency patches, with no funds lost. There is no cliff unlock; a lower issuance cap (2.5% to 1.6% over 24 months) needs an upgrade planned for early 2027. Main risk: analysts point to support near $2.20, and the AI-agent payments story (the Intents spec joined x402 on 21 December) could trigger short covering.",
+   "note": "NEAR is about $2.24, down 4% in 7 days and 26% in 30 days, with about $2.1M of revenue in 30 days against a $2.9B market cap, and longs paying about 11% a year in funding. NEAR Intents handled $712M of swaps in the week to 23 December, down 23% week on week, with fees down 31% to $1.43M, and a denial-of-service attack on 18-19 December needed two emergency node patches (no funds lost). I found no cliff unlock in the next 30 days. The main risk is that the coin is already deep below its 50-day average, and a ratified cut in maximum issuance (2.5% to 1.6% over 24 months) plus the SPICE speed upgrade planned for Q1 2027 could spark a sharp short-covering bounce.",
    "sources": [
     "https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/"
    ]
   },
+  "XPL": {
+   "verdict": "Supports the short.",
+   "note": "XPL is about $0.0245, down 1% in 7 days and 48% in 30 days, and its fully diluted value is about 1.9 times its market cap. A 227.78M XPL unlock (4.57% of released supply, split among ecosystem, team and investors) was due on 25 December, and monthly tranches continue through 2028; the next one, 88.89M XPL for ecosystem growth (about 1.7% of float), is due on 24 January 2027. The only fresh positive I found is a MoonPay card-funding option in the Plasma One app from 22 December. The main risk is that the coin has already halved in a month and open interest is only about $8.6M, so a small squeeze can move it hard against a short.",
+   "sources": [
+    "https://tokenomist.ai/research/weekly-unlock-digest-dec-21-27-2026-5-97m-xpl-unlock-leads-christmas-week-2",
+    "https://defillama.com/unlocks/plasma",
+    "https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/"
+   ]
+  },
+  "DOGE": {
+   "verdict": "Weak case.",
+   "note": "DOGE is about $0.0489, flat over 7 days and down 15% in 30 days, after hitting a December low near $0.0426 on 16 December. The news is poor: House of Doge got a default notice on a $5.5M loan on 14 December (lender demanding $5.82M), an independent DOGE bridge lost about $4.9M to an exploit on 20 December, and 21Shares will close its 2x long DOGE ETF after 4 January. There is no unlock to lean on, and the token tracks bitcoin almost one for one (beta about 0.96), so this is mostly a market bet. Funding is negative (shorts pay about 4% a year) and open interest fell 17% in a week, so the short side is already crowded and a bitcoin push above $50,000 would hurt it.",
+   "sources": [
+    "https://cryptoticker.io/en/house-of-doge-default-dogecoin-price-0-05-dollar/",
+    "https://coinmarketcap.com/cmc-ai/dogecoin/latest-updates",
+    "https://news.ssbcrack.com/dogecoins-2026-milestones-failed-to-spark-demand-as-doge-slumped-below-5-cents/"
+   ]
+  },
   "STRK": {
    "verdict": "Weak case.",
-   "note": "STRK is about $0.062, up 39% in 7 days and 100% in 30 days, with open interest up 32% in a week and shorts paying about 38% a year in funding. The rally rides Starknet's planned quantum-resistant base chain: about 88% of votes cast back a non-binding Bitcoin merged-mining poll that closes 29 December, and the CEO targets a Q1 2027 launch with STRK as its first native asset. Monthly unlocks of up to 127M STRK (about 1.6% of circulating) resume on 15 January 2027. Main risk: the chain is unaudited and its STRK bridge is not built, the testnet and mainnet dates are only targets, and a leveraged run like this can reverse fast; the desk does not trade longs outright.",
+   "note": "STRK is about $0.0646, up 20% in 7 days and 103% in 30 days, with open interest up 15% in a week. The rally rides Starknet's planned quantum-resistant base chain: a public testnet is due about 40 days after 9 December (around mid-January), a non-binding Bitcoin merged-mining poll closes on 29 December with about 88% in favour but only 53 votes, and the CEO targets a Q1 2027 mainnet with STRK as its first native asset. Up to 127M STRK unlocks to investors and contributors in monthly steps from 15 January to 15 March 2027, roughly 1.6% of the circulating supply. The main risk is a sell-the-news drop: the code is unaudited, the votes are non-binding, and the coin has already doubled in a month.",
    "sources": [
     "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
-    "https://coingabbar.com/en/starknet-price-prediction-december-2026-strk-levels"
+    "https://cryptobriefing.com/starknet-l1-testnet-40-days-strk"
    ]
   },
   "VVV": {
    "verdict": "Supports the long.",
-   "note": "VVV is about $32.85, up 15% in 7 days and 25% in 30 days while the market fell, with about $1.6M of revenue in 30 days. Venice logged a record 25,047 new subscriptions in 16-22 December, which funded about $260K of VVV burns, and yearly emissions start falling on 5 January 2027 (2M to 1.8M, then to 1M by 5 March). Burns were still below new issuance in November, and a third-party estimate puts the end of team and reserve vesting around 27 January 2027. Main risk: the price is near the $34-36 zone where traders expect sellers, and the Arthur Hayes buying is unverified chatter that can cut both ways.",
+   "note": "VVV is about $33.08, up 6% in 7 days and 28% in 30 days while the market fell, with about $1.6M of revenue in 30 days. Venice logged a record 25,047 paid subscriptions in 16-22 December, funding about $260K of VVV burns, and yearly staking emissions fall from 2M to 1.8M on 5 January 2027, then to 1.5M on 5 February and 1M on 5 March; a wallet linked to Arthur Hayes received about $525K of VVV on 23-24 December. Against it, new issuance still outruns burns (about 167K issued against 54-59K burned a month), the token gives no claim on Venice's profits, and the privacy allegations of 26 November knocked it down 15% once already. Longs pay about 11% a year in funding and leverage is capped at 3x, so a crowded unwind is the main risk.",
    "sources": [
     "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
-    "https://bitcoinworld.co.in/venice-token-vvv-emissions-halving/"
+    "https://pro.edgex.exchange/news/article/venice-token-vvv-price-privacy-allegations"
    ]
   },
   "ALGO": {
    "verdict": "Weak case.",
-   "note": "ALGO is about $0.106, up 1% in 7 days and 30% in 30 days, but open interest fell 13% over the week, so the move is losing steam. Algorand showed nine signing methods, including Falcon-512 and ML-DSA, on its preview network on 24 December ahead of a planned early-January upgrade, and I found no token unlock in the next 30 days. Against it, Folks Finance, a main Algorand lending app, paused new general-market loans on 22 December and still had no restart date on 23 December. Main risk: the quantum theme is already priced and the January upgrade could be a sell-the-news event.",
+   "note": "ALGO is about $0.107, up 1% in 7 days and 32% in 30 days, but open interest fell 16% over the week, so the move is losing steam. Algorand showed nine signing methods, including Falcon-512 and ML-DSA, on its preview network on 24 December ahead of a consensus upgrade slated for early January, and World Chess launched an Algorand-based ID on 22 December. I found no token unlock in the next 30 days. The main risks are that the upgrade slips, that traders see resistance near $0.116, and that the post-quantum story is already priced in after a 32% month.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/algorand/latest-updates"
+    "https://coinmarketcap.com/cmc-ai/algorand/latest-updates",
+    "https://www.cryptopolitan.com/algorand-previews-nine-signing-methods/"
    ]
   }
  }
