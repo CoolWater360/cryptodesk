@@ -116,3 +116,19 @@
 {"ts": 1798357758, "coin": "TAO", "event": "opened short", "value": 9803, "lev": 2}
 {"ts": 1798357758, "coin": "LIT", "event": "opened short", "value": 10173, "lev": 2}
 {"ts": 1798357758, "coin": "io:PRL", "event": "opened short", "value": 9863, "lev": 2}
+{"ts": 1798444183, "coin": "ATOM", "event": "opened short", "value": 9811, "lev": 3}
+{"ts": 1798444183, "coin": "SOL", "event": "added to short", "value": 317521, "lev": 3, "change_pct": 62}
+{"ts": 1798444183, "coin": "LTC", "event": "opened short", "value": 9743, "lev": 3}
+{"ts": 1798444183, "coin": "ARB", "event": "opened short", "value": 9727, "lev": 3}
+{"ts": 1798444183, "coin": "DOGE", "event": "opened short", "value": 9762, "lev": 3}
+{"ts": 1798444183, "coin": "UNI", "event": "opened short", "value": 9710, "lev": 3}
+{"ts": 1798444183, "coin": "KAS", "event": "opened short", "value": 9877, "lev": 3}
+{"ts": 1798444183, "coin": "ADA", "event": "opened short", "value": 9875, "lev": 3}
+{"ts": 1798444183, "coin": "NEAR", "event": "opened short", "value": 9472, "lev": 3}
+{"ts": 1798444183, "coin": "JUP", "event": "opened short", "value": 9559, "lev": 3}
+{"ts": 1798444183, "coin": "XLM", "event": "opened short", "value": 9898, "lev": 3}
+{"ts": 1798444183, "coin": "ALGO", "event": "opened short", "value": 9881, "lev": 3}
+{"ts": 1798444183, "coin": "TRUMP", "event": "opened short", "value": 9953, "lev": 3}
+{"ts": 1798444183, "coin": "WLFI", "event": "opened short", "value": 9822, "lev": 3}
+{"ts": 1798444183, "coin": "ASTER", "event": "opened short", "value": 9895, "lev": 3}
+{"ts": 1798444183, "coin": "XMR", "event": "opened short", "value": 9931, "lev": 2}
