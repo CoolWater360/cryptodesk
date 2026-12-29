@@ -132,3 +132,10 @@
 {"ts": 1798444183, "coin": "WLFI", "event": "opened short", "value": 9822, "lev": 3}
 {"ts": 1798444183, "coin": "ASTER", "event": "opened short", "value": 9895, "lev": 3}
 {"ts": 1798444183, "coin": "XMR", "event": "opened short", "value": 9931, "lev": 2}
+{"ts": 1798530580, "coin": "SOL", "event": "cut short", "value": 150980, "lev": 3, "change_pct": -54}
+{"ts": 1798530580, "coin": "ZEC", "event": "flipped to long", "value": 148284, "lev": 5}
+{"ts": 1798530580, "coin": "xyz:XYZ100", "event": "opened short", "value": 10014, "lev": 3}
+{"ts": 1798530580, "coin": "xyz:MSTR", "event": "added to short", "value": 221941, "lev": 3, "change_pct": 41}
+{"ts": 1798530580, "coin": "BTC", "event": "closed short", "value": 1963792, "lev": 15}
+{"ts": 1798530580, "coin": "UNI", "event": "closed short", "value": 9710, "lev": 3}
+{"ts": 1798530580, "coin": "PUMP", "event": "closed short", "value": 9176, "lev": 2}

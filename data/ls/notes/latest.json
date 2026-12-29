@@ -1,40 +1,58 @@
 {
- "date": "2026-12-28",
- "market": "Bitcoin was about $47,800 at this morning's screen run, down from about $49,550 a day earlier; it is up 6% in 7 days but down 19% in 30 days, and it has slipped back below both its 20-day and 50-day averages. The Christmas bounce stalled near $49,600 on 22 December and about $9B of Deribit options expired on 25 December with large positions at $45,000 and $44,000. The macro backdrop is still heavy: November core PCE inflation was 3.4%, futures price roughly an 85% chance of a Fed hike in January, and US spot ETFs lost about $2B in December through 22 December. US ETFs reopen today, 28 December, after the holiday, so today's flow print matters, and 31 December is the year-end close with bitcoin down close to half for 2026. Resistance is $50,000 then $51,100; support is $45,000, then $42,500 (the 21 December week's low). Only 15% of the screen's coins are in uptrends, so the regime is risk-off and the screen found no sector pairs.",
+ "date": "2026-12-29",
+ "market": "Bitcoin was about $48,700 at this morning's screen run, up 1% in 7 days but down 19% in 30 days, and still below both its 20-day and 50-day averages. The Christmas Day high of $50,681 failed again: $50,000 has not held twice this month, and the Fear and Greed index sat at 13-15 (extreme fear) over the weekend. Spot ETFs took in $281.7M on 24 December, but December is still about $1.7B of outflows through Christmas Eve, after a record $6.2B inflow in November. The Fed raised rates to 4.00-4.25% in December and markets expect another hike in January; the minutes of that meeting come out on Wednesday 30 December, and 31 December is the year-end close, with tax-loss selling until then. Resistance is $51,000; support is $46,100 (the 23 December low), then $40,833 (the 5 December low). Only 19% of the screen's coins are in uptrends, so the regime is risk-off, shorts are half size, and the screen found no sector pairs today.",
  "market_sources": [
-  "https://www.bbntimes.com/financial/bitcoin-price-today-btc-47000-christmas-options-expiry",
-  "https://financefeeds.com/bitcoin-price-45900-monday-worst-year-since-2022-etf-outflows-902-million-bull-51000-bear-42500/"
+  "https://www.bbntimes.com/financial/bitcoin-price-today-btc-slips-back-to-49-000-as-extreme-fear-outlasts-the-christmas-rally",
+  "https://www.tradingnews.com/news/xrp-etfs-hold-near-december-lows-as-flows-go-flat-nysearca-xrp-eyes-10-38-usd-if-xrp-reaches-0-93"
  ],
  "coins": {
-  "NEAR": {
-   "verdict": "Supports the short.",
-   "note": "NEAR is about $2.08, down 4% in 7 days and 30% in 30 days, just above its 20-day low of $2.03, with about $2.1M of revenue in 30 days against a $2.7B market cap. NEAR Intents fees for 1-23 December were $9.48M, 19% above November, but fell 31% in the week to 23 December, and a validator attack on 18-19 December needed two emergency node patches. I found no token unlock in the next 30 days. The main risk is that funding has turned negative (shorts now pay about 6% a year) and a planned issuance cut plus a February consensus upgrade could give bulls a story.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/near-protocol/latest-updates/"]
-  },
-  "XPL": {
-   "verdict": "Supports the short.",
-   "note": "XPL is about $0.0228, down 2% in 7 days and 50% in 30 days, with longs paying about 11% a year in funding and a fully diluted value about 1.9 times its market cap. The 227.78M XPL unlock (about 4.6% of released supply) was due on 25 December, and the next one, 88.89M XPL for ecosystem growth (1.7% of float), is due on 24 January 2027. The only fresh positive was MoonPay card funding going live in the Plasma One app on 22 December. The main risk is a squeeze: open interest is only $8M, weekly volume about $2M, and price sits just above its 20-day low after a 50% fall.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/plasma-xpl/latest-updates/", "https://defillama.com/unlocks/plasma"]
-  },
   "ONDO": {
    "verdict": "Supports the short.",
-   "note": "ONDO is about $0.145, down 49% in 30 days, with only about $79K of revenue in 30 days against a $706M market cap and open interest down 34% in a week. A large unlock is due on 17-18 January 2027, but trackers disagree on size: DefiLlama shows 918M ONDO (18.9% of circulating supply), CoinMarketCap about 1.71B (about 35%). Holders are moving to exchanges (610 depositing addresses on 21 December, the most since June), and a fight over company control goes to trial in January; the 23 December deal to explore tokenizing Japanese ETFs with Asset Management One named no fund or date. The main risk is that the unlock is widely known and price has already halved, so shorts paying about 3% a year in funding could be squeezed on any good news.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/", "https://defillama.com/unlocks/ondo-finance", "https://phemex.com/blogs/january-2027-crypto-token-unlock-calendar"]
+   "note": "ONDO is about $0.149, down 46% in 30 days, with only about $88K of revenue in 30 days against a $724M market cap. A large unlock lands on 17-18 January 2027 (DefiLlama: 918M ONDO entering circulation, 18.9% of float; CMC: about 1.71B), a $100M Flux Finance borrowing facility matures on 12 January, and the control dispute goes back to a Delaware court in late January; the board is also searching for a permanent CEO (21 December). The main risk is a squeeze: the 14-day RSI was oversold at 27 on 26 December, exchange deposits fell back to normal by 24 December, and open interest rose 19% in the last day.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/ondo-finance/latest-updates/",
+    "https://coinalertnews.com/news/2026/12/26/ondo-selloff-january-unlock-focus"
+   ]
   },
-  "STRK": {
-   "verdict": "Weak case.",
-   "note": "STRK is about $0.056, up 15% in 7 days and 85% in 30 days, riding Starknet's plan for its own quantum-resistant base chain, with a public testnet targeted for early 2027 and mainnet for Q1 2027. The non-binding merged-mining poll showed about 91% support on 27 December and closes on 29 December at 15:35 UTC, but two wallets cast 37% of the votes. Monthly unlocks start on 15 January 2027 (about 127M STRK, 1.6% of supply). Open interest fell 17% in a day, usage hasn't grown with the attention, and the rally could fade once the poll is done.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/", "https://phemex.com/blogs/january-2027-crypto-token-unlock-calendar"]
+  "XRP": {
+   "verdict": "Supports the short.",
+   "note": "XRP is about $0.76, down 19% in 30 days and below its 20-day ($0.78) and 50-day ($0.88) averages; a close under $0.78 opens the 16 December low of $0.73. Spot XRP ETFs had their biggest weekly outflow in about nine months in the week to 11 December ($31.7M) and lost another $5.0M on 14-18 December, though cumulative inflows are still about $1.75B. The XRPL lending amendment lost validator support in early December, and a quantum-safe signature plan announced on 23 December will not reach a vote before end-March. I did not check the routine monthly escrow release. The main risk: XRP is already down about 59% this year with low beta, and support at $0.73 is close, so the 9.7% stop can be hit by a plain relief bounce.",
+   "sources": [
+    "https://journalarta.com/en/2026/12/26/xrp-falls-1-86-as-ledgers-2027-security-plan-awaits-validator-approval/",
+    "https://www.kucoin.com/news/flash/xrp-spot-etf-sees-4-9979m-net-outflow-in-week-all-from-grayscale-gxrp",
+    "https://www.tradingnews.com/news/xrp-etfs-hold-near-december-lows-as-flows-go-flat-nysearca-xrp-eyes-10-38-usd-if-xrp-reaches-0-93"
+   ]
   },
-  "ALGO": {
-   "verdict": "Weak case.",
-   "note": "ALGO is about $0.103, up 6% in 7 days and 32% in 30 days, but open interest fell 12% over the week and weekly perp volume is only about $2M. Algorand showed nine signing methods, including post-quantum ones, on its test network on 24 December ahead of a mainnet upgrade planned for early January, and World Chess launched an Algorand-based player ID on 22 December. I found no token unlock in the next 30 days. The main risk is sell-the-news after the upgrade, with longs paying about 9% a year in funding and price stuck in a range below $0.116.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/algorand/latest-updates"]
+  "DOGE": {
+   "verdict": "Supports the short.",
+   "note": "DOGE is about $0.047, down 8% in 7 days and 18% in 30 days, and the post-16 December bounce stalled at about $0.051. News is poor: House of Doge disclosed a lender default notice on 17 December (about $5.82M demanded), the 21Shares 2x DOGE fund (TXXD) is winding down with trading ending after 4 January, and a third-party DOGE bridge was exploited on 20 December. DOGE has no unlock schedule, only steady issuance. The main risk is that the December low of $0.0426 is only about 10% below, close to the 11.5% stop distance, and open interest rose 6.5% in the last day, which can fuel a meme squeeze.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/dogecoin/latest-updates",
+    "https://cryptoticker.io/en/house-of-doge-default-dogecoin-price-0-05-dollar/"
+   ]
   },
   "VVV": {
    "verdict": "Supports the long.",
-   "note": "VVV is about $32.19, up 10% in 7 days and 24% in 30 days while the market fell, with about $1.6M of revenue in 30 days. Venice logged a record 25,047 paid subscriptions in 16-22 December that funded about $260K of burns, yearly staking emissions fall from 2M to 1.8M VVV on 5 January 2027, and on 27 December a new wallet pulled 251,326 VVV (about $8.4M) from Bybit and staked most of it. The main risks are that supply still grows (November burned about 54,000 VVV against 167,000 issued), the last team and reserve vesting runs to 27 January, longs pay about 11% a year in funding, and price is near its 20-day high of $34.53.",
-   "sources": ["https://coinmarketcap.com/cmc-ai/venice-token/latest-updates"]
+   "note": "VVV is about $37.84, up 28% in 7 days and 48% in 30 days while the market fell, with about $1.6M of revenue in 30 days. Venice logged a record 25,047 paid subscriptions on 16-22 December that funded about $260K of burns, and yearly issuance steps down from 2M to 1.8M VVV on 5 January 2027, 1.5M on 5 February and 1M on 5 March (each cut needs a multisig transaction). A wallet linked to Arthur Hayes received 15,625 VVV (about $525K) on 24 December. I found no unlock. The main risk is crowding and dilution: open interest is up 42% in 7 days with longs paying about 11% a year, and November burns (about 54K VVV) were still well below issuance (about 167K).",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates"
+   ]
+  },
+  "STRK": {
+   "verdict": "Weak case.",
+   "note": "STRK is about $0.0545, up 87% in 30 days but down 4% in 7 days, on Starknet's plan for a quantum-resistant L1 secured by Bitcoin merged mining. The non-binding vote showed 91% support on 27 December and closes today, 29 December, at 15:35 UTC, but two wallets hold 37% of the voting power; the L1 testnet is estimated for around 18 January 2027. Monthly unlocks start on 15 January 2027 (estimates of 127M-163M STRK each, about 1.6-2.0% of circulating supply). The main risks are sell-the-news after the vote, unaudited L1 code, unquantified STRK issuance to miners, and a very wide 29.5% stop.",
+   "sources": [
+    "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
+    "https://crypto.news/starknet-l1-vote-bitcoin-miners-strk-rewards/"
+   ]
+  },
+  "PUMP": {
+   "verdict": "Weak case.",
+   "note": "PUMP is about $0.0034, up 31% in 7 days, and trades at only about 3 times its 30-day revenue of $32M. Pump.fun bought back $4.29M of PUMP in the ten days to 23 December and has burned 18.4% of total supply since launch; half of revenue is committed to buybacks until 28 April 2027. But weekly fees fell 63% from early October to $6.1M on 14-20 December, and the 24 December jump came with $4.2M of short liquidations, 74% of them on Hyperliquid. I found no unlock in the next 30 days, but fully diluted value is 2.35 times market cap. The main risk is that open interest is up 89% in 7 days, so the rally looks leveraged rather than driven by rising usage.",
+   "sources": [
+    "https://coinstats.app/news/663e3810a5174714cce8daff44bce15c56628f31ccf0bd1b516628a8aab3721d_Why-Is-Pumpfun-Up-Today-PUMP-Rallies-as-Short-Liquidations-Run-42x-the-7Day-Average/",
+    "https://coinmarketcap.com/top-stories/6b2db9bc132d002d808ec4a7/"
+   ]
   }
  }
 }
