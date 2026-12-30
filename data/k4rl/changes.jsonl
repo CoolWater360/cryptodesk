@@ -139,3 +139,27 @@
 {"ts": 1798530580, "coin": "BTC", "event": "closed short", "value": 1963792, "lev": 15}
 {"ts": 1798530580, "coin": "UNI", "event": "closed short", "value": 9710, "lev": 3}
 {"ts": 1798530580, "coin": "PUMP", "event": "closed short", "value": 9176, "lev": 2}
+{"ts": 1798616999, "coin": "BTC", "event": "opened short", "value": 2058746, "lev": 15}
+{"ts": 1798616999, "coin": "SOL", "event": "added to short", "value": 512336, "lev": 3, "change_pct": 238}
+{"ts": 1798616999, "coin": "BNB", "event": "added to short", "value": 14890, "lev": 3, "change_pct": 51}
+{"ts": 1798616999, "coin": "SUI", "event": "added to short", "value": 24711, "lev": 2, "change_pct": 161}
+{"ts": 1798616999, "coin": "AAVE", "event": "opened short", "value": 9592, "lev": 3}
+{"ts": 1798616999, "coin": "STRK", "event": "added to short", "value": 15866, "lev": 2, "change_pct": 59}
+{"ts": 1798616999, "coin": "TAO", "event": "added to short", "value": 23508, "lev": 2, "change_pct": 166}
+{"ts": 1798616999, "coin": "HYPE", "event": "opened short", "value": 51676, "lev": 5}
+{"ts": 1798616999, "coin": "VVV", "event": "added to short", "value": 43238, "lev": 2, "change_pct": 230}
+{"ts": 1798616999, "coin": "PUMP", "event": "opened short", "value": 9990, "lev": 2}
+{"ts": 1798616999, "coin": "ZEC", "event": "flipped to short", "value": 26180, "lev": 3}
+{"ts": 1798616999, "coin": "LIT", "event": "added to short", "value": 22833, "lev": 2, "change_pct": 169}
+{"ts": 1798616999, "coin": "xyz:XYZ100", "event": "added to short", "value": 99771, "lev": 3, "change_pct": 901}
+{"ts": 1798616999, "coin": "xyz:PLTR", "event": "opened short", "value": 10064, "lev": 3}
+{"ts": 1798616999, "coin": "xyz:COIN", "event": "opened short", "value": 110496, "lev": 5}
+{"ts": 1798616999, "coin": "xyz:AMD", "event": "added to short", "value": 24917, "lev": 2, "change_pct": 149}
+{"ts": 1798616999, "coin": "xyz:MU", "event": "opened short", "value": 9820, "lev": 3}
+{"ts": 1798616999, "coin": "xyz:MSTR", "event": "added to short", "value": 312949, "lev": 3, "change_pct": 41}
+{"ts": 1798616999, "coin": "xyz:EWY", "event": "opened short", "value": 24877, "lev": 3}
+{"ts": 1798616999, "coin": "xyz:DRAM", "event": "opened short", "value": 10202, "lev": 3}
+{"ts": 1798616999, "coin": "xyz:SPCX", "event": "opened short", "value": 9841, "lev": 3}
+{"ts": 1798616999, "coin": "xyz:BE", "event": "added to short", "value": 19656, "lev": 2, "change_pct": 102}
+{"ts": 1798616999, "coin": "xyz:SOXL", "event": "opened short", "value": 9539, "lev": 3}
+{"ts": 1798616999, "coin": "io:PRL", "event": "added to short", "value": 20172, "lev": 2, "change_pct": 106}
