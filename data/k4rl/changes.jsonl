@@ -163,3 +163,14 @@
 {"ts": 1798616999, "coin": "xyz:BE", "event": "added to short", "value": 19656, "lev": 2, "change_pct": 102}
 {"ts": 1798616999, "coin": "xyz:SOXL", "event": "opened short", "value": 9539, "lev": 3}
 {"ts": 1798616999, "coin": "io:PRL", "event": "added to short", "value": 20172, "lev": 2, "change_pct": 106}
+{"ts": 1798703367, "coin": "ARB", "event": "added to short", "value": 25842, "lev": 3, "change_pct": 153}
+{"ts": 1798703367, "coin": "BANANA", "event": "opened short", "value": 3933, "lev": 2}
+{"ts": 1798703367, "coin": "NEAR", "event": "added to short", "value": 22840, "lev": 3, "change_pct": 90}
+{"ts": 1798703367, "coin": "TRUMP", "event": "added to short", "value": 17755, "lev": 3, "change_pct": 40}
+{"ts": 1798703367, "coin": "ZEC", "event": "added to short", "value": 53937, "lev": 3, "change_pct": 85}
+{"ts": 1798703367, "coin": "xyz:COIN", "event": "cut short", "value": 43671, "lev": 5, "change_pct": -61}
+{"ts": 1798703367, "coin": "xyz:BB", "event": "opened long", "value": 27058, "lev": 3}
+{"ts": 1798703367, "coin": "xyz:NET", "event": "opened long", "value": 26203, "lev": 3}
+{"ts": 1798703367, "coin": "xyz:ANT", "event": "opened short", "value": 10316, "lev": 3}
+{"ts": 1798703367, "coin": "HYPE", "event": "closed short", "value": 51676, "lev": 5}
+{"ts": 1798703367, "coin": "xyz:PLTR", "event": "closed short", "value": 10064, "lev": 3}
