@@ -1,62 +1,65 @@
 {
- "date": "2026-12-31",
- "market": "Bitcoin was about $51,300 at this morning's screen run, up roughly 6-7% in 24 hours after trading as low as about $47,900, and up 4% in 7 days but still down 14% in 30 days. The jump came after developer Matt Corallo revised the Waystone quantum-safety proposal on 30 December, bringing it closer to the rival Hashstone plan, and about $343M of bitcoin shorts were liquidated; spot bitcoin ETFs took in $53.2M on 30 December after a $12.6M outflow on 29 December, but are still about $7.4B in outflows for 2026. The Fed minutes on 30 December were hawkish: almost all officials saw further hikes as likely, and CME futures still price about an 85% chance of a quarter-point hike at the 26-27 January meeting, with CPI due on 13 January. Resistance is $51,500-52,000, then about $57,000; support is the 20-day average near $47,500, then $46,300. Bitcoin is back above its 20-day average but below its 50-day ($54,500), only 33% of the screen's coins are in uptrends, so the regime stays risk-off, shorts are half size, and the screen found no sector pairs today.",
+ "date": "2027-01-01",
+ "market": "Bitcoin was about $49,350 at this morning's screen run, down 1% in 7 days and 16% in 30 days, and it closed 2026 near $49,000, down roughly 45-50% on the year and its second straight losing year. The 30-31 December push to about $51,000 faded, so bitcoin sits again between its 20-day average (about $47,100) and its 50-day (about $54,000-55,500), with resistance at $50,000-51,750 and support near $47,100, then $44,000 and the 5 December low near $43,000. US spot bitcoin ETFs took in about $449M over the three sessions to 29 December, but 2026 still ended with about $7.4-7.5B of outflows, their first negative year, and the Fear & Greed index has sat in extreme fear (12-19) for weeks. Minutes of the Fed's 8-9 December hike to 4.00-4.25%, released 30 December, showed most officials expect more hikes in 2027, and CME futures priced over 80% odds of another quarter-point hike in January. Only 21% of the screen's coins are in uptrends, so the regime stays risk-off, shorts are half size as a market bet, longs are not traded outright, and the screen found no sector pairs today.",
  "market_sources": [
-  "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/",
-  "https://marketscreener.com/news/bitcoin-stages-year-end-rally-on-quantum-consensus-hopes-ce7959d9d88afe26",
-  "https://www.fxleaders.com/news/2026/12/30/bitcoin-price-prediction-fed-minutes-etf-outflows/",
-  "https://crypto.news/crypto-market-outlook-bitcoin-50000-year-end-2026/"
+  "https://www.binance.com/ar/square/post/404067355569405",
+  "https://www.btc-echo.de/news/bitcoin-etfs-ziehen-zum-jahresende-nochmal-an-guter-start-fuer-2027-243168/",
+  "https://journalarta.com/en/2026/12/31/bitcoin-heads-for-first-consecutive-annual-losses-after-a-failed-recovery/",
+  "https://www.dailyforex.com/forex-technical-analysis/2026/12/28-to-01-01-2027-bitcoinand-zcash-rally-and-altcoins-fall/253180",
+  "https://stocktwits.com/news-articles/markets/equity/fed-signals-more-hikes-in-2027-amid-sticky-inflation-pressure-fed-minutes-show/cNdzXiGRaXb",
+  "https://cryptodaily.co.uk/2026/12/bitcoin-ends-2026-near-49-000-down-almost-half-in-cryptos-worst-year-ever"
  ],
  "coins": {
-  "DOGE": {
+  "ONDO": {
    "verdict": "Supports the short.",
-   "note": "DOGE is about $0.0482, down 4% in 7 days and 18% in 30 days, and it gained only about 3% on a day bitcoin rose 6-7%. It fell back below $0.05 on 26 December after a fading Christmas bounce and is heading for a third straight losing December; there is no unlock, only steady issuance. The main risk is that whales reportedly added 2.22B DOGE in the two weeks to mid-December, and the year's low close near $0.0445 is only about 8% below, so a bounce from there could reach the 11% stop.",
+   "note": "ONDO is about $0.138, down 13% in 7 days and 50% in 30 days, below all its main moving averages. About 1.94B ONDO unlocks on 18 January 2027, roughly 40% of the 4.87B circulating (19% of max supply), to protocol development, ecosystem growth and private sale holders. The screen shows about $9.2M of fees but only about $106K of revenue in 30 days. The main risks are that it is already deeply oversold (daily RSI about 26 on 29 December), that tokenization headlines keep coming (a Cboe collaboration on 9 December, an Asset Management One deal on 23 December), that big unlocks are often sold ahead and bought back on the day, and a very wide 24% stop.",
    "sources": [
-    "https://blockonomi.com/dogecoin-faces-third-straight-december-loss-as-5-4-rally-fades/"
+    "https://www.tokenomist.ai/ondo-finance",
+    "https://phemex.com/blogs/january-2027-crypto-token-unlock-calendar",
+    "https://blockchain.news/news/20261229-price-prediction-ondo-tokenization-catalysts-meet-a-weak-tape"
+   ]
+  },
+  "ZRO": {
+   "verdict": "Supports the short.",
+   "note": "ZRO is about $0.57, down 10% in 7 days and 46% in 30 days, after a record low near $0.51 on 28-29 December, more than 93% below its 2024 peak. The ATLAS venue that launched 2 December averaged only about $4.2M of daily volume in its first 12 days, about 2% of the roughly $210M a day needed for its buy-and-burn to offset issuance; lifetime Stargate-funded buybacks total 2.875M ZRO. The next unlock is on 20 January 2027: Tokenomist lists 23.28M ZRO (about 3.5% of circulating), another calendar lists 12.7M (1.9%). The main risks are a short-covering bounce from record lows and a fee-switch vote finally reaching quorum, against a 20% stop; funding of about +35% a year means longs, not shorts, are paying.",
+   "sources": [
+    "https://cryptobriefing.com/layerzero-zro-all-time-low-atlas-buybacks/",
+    "https://www.tokenomist.ai/layerzero",
+    "https://phemex.com/blogs/january-2027-crypto-token-unlock-calendar"
    ]
   },
   "XRP": {
    "verdict": "Supports the short.",
-   "note": "XRP is about $0.767, down 5% in 7 days and 19% in 30 days, and rose only about 1% while bitcoin rallied 6-7% on 30-31 December. Ripple's escrow releases 1B XRP on 1 January 2027; in 2026 Ripple relocked about 70% of each release, leaving net supply of about 300M XRP a month. US spot XRP ETFs had $31.7M of outflows in the week to 10 December, the most since March, and a quantum-security proposal still needs over 80% validator support for two weeks, with about 41.7B XRP sitting in accounts with exposed public keys. The main risk is crowding: funding is about -15% a year and open interest fell 12% in 7 days, so shorts are paying to hold and a squeeze toward the $0.82-0.88 resistance would hit the 9.4% stop.",
+   "note": "XRP is about $0.742, down 9% in 7 days and 20% in 30 days, near its yearly closing low of about $0.73. Ripple's escrow released 1B XRP on 1 January 2027; in 2026 Ripple relocked about 70% of releases, a net 3.6B XRP for the year, and I could not yet find how much of today's release was relocked. A proposal to burn expiring escrow XRP is not adopted and needs over 80% validator support for two weeks. The main risk is crowding: funding is about -6% a year and open interest fell 19% in 7 days, so a large relock or progress on the burn plan could squeeze price toward $0.77-0.83 and through the 9.4% stop at about $0.81.",
    "sources": [
-    "https://cryptoticker.io/en/ripple-escrow-january-1-2027-xrp-price/",
-    "https://journalarta.com/en/2026/12/26/xrp-falls-1-86-as-ledgers-2027-security-plan-awaits-validator-approval/",
-    "https://coincentral.com/xrp-down-58-in-2026-can-it-reclaim-1-before-year-end/",
-    "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/"
-   ]
-  },
-  "SUI": {
-   "verdict": "Supports the short.",
-   "note": "SUI is about $0.573, down 2% in 7 days and 14% in 30 days, below its 50-day ($0.68) and 200-day ($0.79) averages, with only about $221K of revenue in 30 days. The Sui DEX Turbos Finance began winding down on 28 December, and a small unlock of about 12.8M SUI (about 0.3% of supply) is due on 1 January 2027. The main risks are that Sui already has post-quantum signatures live, so it could catch the quantum bid that lifted bitcoin and STRK this week, and that the REX-Osprey SUI staking ETF registration went effective on 18 December, though no trading date is confirmed.",
-   "sources": [
-    "https://www.tokenomist.ai/sui",
-    "https://coinmarketcap.com/cmc-ai/sui/latest-updates",
-    "https://blockchain.news/news/20261221-price-prediction-sui-058-holds-near-the-20-day"
+    "https://finbold.com/xrp-price-prediction-after-ripple-unlocks-2027s-first-1-billion-tokens/",
+    "https://coinpaper.com/41043/ripple-s-xrp-escrow-what-happens-to-30-8-billion-locked-xrp-in-2027",
+    "https://www.boerse-express.com/news/articles/xrp-burn-plan-kommt-fuer-die-freigabe-zu-spaet-974526",
+    "https://cryptoticker.io/en/ripple-escrow-january-1-2027-xrp-price/"
    ]
   },
   "STRK": {
    "verdict": "Weak case.",
-   "note": "STRK is about $0.082, up 24% in 7 days and 200% in 30 days, and jumped about 28% on 30 December after Starknet said on 29 December it will move settlement from Ethereum to its own quantum-resistant L1, secured by Bitcoin miners paid in STRK. Up to 127M STRK (about 1.6% of the 8.08B circulating, roughly $10M) unlocks for investors and contributors on 15 January 2027, and the monthly schedule runs to 15 March 2027. Perp open interest was about $263M on 30 December, around a third of market cap. The main risks are a leveraged, near-vertical rally, a temporary bridge run by trusted signers, no published issuance plan for miner rewards, and a very wide 21% stop.",
+   "note": "STRK is about $0.078, up 26% in 7 days and about 215% in 30 days, after jumping about 27% on 30 December when Starknet said it will settle on its own quantum-resistant L1, secured by Bitcoin miners paid in STRK. That L1 targets a Q1 2027 launch, its prototype code is unaudited, the move still needs a binding community vote, and early transfers would use a bridge run by trusted signers. Up to 127M STRK (about 1.6% of circulating) unlocks on 15 January 2027, with more on 15 February and 15 March. The main risks are a near-vertical, leveraged rally built on a plan rather than a launch, possible sell pressure from miner rewards, and a very wide 23% stop.",
    "sources": [
-    "https://www.cryptotimes.io/2026/12/30/strk-price-rises-over-20-in-24hrs-as-starknet-migrates-to-its-own-l1/",
-    "https://docs.starknet.io/architecture/strk/",
-    "https://www.binance.com/ar/square/post/403387927752721"
-   ]
-  },
-  "PUMP": {
-   "verdict": "Weak case.",
-   "note": "PUMP is about $0.00361, up 13% in 7 days and 25% in 30 days, and the screen shows about $32M of revenue in 30 days, around 3x market cap to revenue. Pump.fun has bought back and burned about $526M of PUMP (18.4% of supply), and 50% of revenue is locked for buybacks until 28 April 2027, but weekly fees fell 63% from early October to $6.1M in 14-20 December, and buybacks fell to about $3M a week. The 24 December jump was driven mostly by short liquidations, 74% of them on Hyperliquid. The main risk is supply: insider tokens vest linearly into 2029 with no cliff listed, and the August 2026 tranche alone was 6.9B PUMP (0.7% of supply), more than recent buybacks absorb.",
-   "sources": [
-    "https://coinstats.app/news/663e3810a5174714cce8daff44bce15c56628f31ccf0bd1b516628a8aab3721d_Why-Is-Pumpfun-Up-Today-PUMP-Rallies-as-Short-Liquidations-Run-42x-the-7Day-Average/",
-    "https://www.tokenomist.ai/pump-fun/unlock-events",
-    "https://www.kucoin.com/news/flash/pump-fun-faces-pressure-as-6-875b-pump-unlock-approaches"
+    "https://coinmarketcap.com/cmc-ai/starknet-token/latest-updates/",
+    "https://phemex.com/blogs/january-2027-crypto-token-unlock-calendar"
    ]
   },
   "VVV": {
    "verdict": "Supports the long.",
-   "note": "VVV is about $36.65, up 10% in 7 days and 47% in 30 days, with about $1.66M of revenue in 30 days. It hit a record $38.83 on 29 December before profit-taking, and yearly issuance falls from 2M to 1.8M VVV on 5 January 2027, a test of its supply story. I found no unlock. The main risks are froth and crowding: 10x Research told holders to reassess after VVV passed its target, and open interest is up 23% in 7 days.",
+   "note": "VVV is about $35.40, up 9% in 7 days and 52% in 30 days, after a record near $38.70 on 29 December. Yearly issuance falls from 2M to 1.8M VVV on 5 January 2027, then to 1.5M on 5 February and 1M on 5 March; Venice claims over 4M users and a revenue run rate above $100M, and the screen shows about $1.67M of on-chain revenue in 30 days. I found no unlock. The main risks are that burns still trail issuance (about 54,000 VVV burned against 167,000 issued in November), critics say discounted credit sales inflated recent revenue, holders get no equity or votes in Venice AI, and open interest is up 16% in 7 days.",
    "sources": [
-    "https://coinmarketcap.com/cmc-ai/venice-token/price-analysis"
+    "https://coinmarketcap.com/cmc-ai/venice-token/latest-updates",
+    "https://cryptobriefing.com/venice-token-vvv-surges-ownership-issuance/"
+   ]
+  },
+  "PUMP": {
+   "verdict": "Weak case.",
+   "note": "PUMP is about $0.0036, up 13% in 7 days and 27% in 30 days, and trades at only about 3x market cap to 30-day revenue. But weekly fees fell 63% from early October to about $6.1M in 14-20 December, buybacks fell to about $3M a week, and the 24 December jump was mostly short liquidations, 74% of them on Hyperliquid. The next insider unlock is 6.875B PUMP on 11 January 2027, about 2% of circulating and roughly $25M, several weeks of buybacks. The main risks are that steady unlock and the buyback pledge only being locked until 28 April 2027, after which purchases are discretionary.",
+   "sources": [
+    "https://blockchainreporter.net/pump-fun-up-today-short-liquidations-buyback/",
+    "https://defillama.com/unlocks/pump?event=2026-12-11"
    ]
   }
  }

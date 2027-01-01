@@ -174,3 +174,13 @@
 {"ts": 1798703367, "coin": "xyz:ANT", "event": "opened short", "value": 10316, "lev": 3}
 {"ts": 1798703367, "coin": "HYPE", "event": "closed short", "value": 51676, "lev": 5}
 {"ts": 1798703367, "coin": "xyz:PLTR", "event": "closed short", "value": 10064, "lev": 3}
+{"ts": 1798789755, "coin": "BTC", "event": "cut short", "value": 1041000, "lev": 15, "change_pct": -48}
+{"ts": 1798789755, "coin": "BNB", "event": "added to short", "value": 19932, "lev": 3, "change_pct": 33}
+{"ts": 1798789755, "coin": "NEAR", "event": "added to short", "value": 37032, "lev": 3, "change_pct": 68}
+{"ts": 1798789755, "coin": "STRK", "event": "added to short", "value": 49247, "lev": 2, "change_pct": 152}
+{"ts": 1798789755, "coin": "HYPE", "event": "opened short", "value": 25040, "lev": 5}
+{"ts": 1798789755, "coin": "PUMP", "event": "added to short", "value": 15412, "lev": 2, "change_pct": 48}
+{"ts": 1798789755, "coin": "ZEC", "event": "cut short", "value": 26066, "lev": 3, "change_pct": -50}
+{"ts": 1798789755, "coin": "xyz:MSTR", "event": "added to short", "value": 534380, "lev": 3, "change_pct": 52}
+{"ts": 1798789755, "coin": "io:PRL", "event": "added to short", "value": 34548, "lev": 2, "change_pct": 40}
+{"ts": 1798789755, "coin": "xyz:NET", "event": "closed long", "value": 26203, "lev": 3}
